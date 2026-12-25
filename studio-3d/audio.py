@@ -46,6 +46,14 @@ def SF(n,t,p):
     elif n=='whoosh':swish(t,.35,.2)
     elif n=='sizzle':q=T(p);add(t,env(noise(p,1)*(.6+.4*smooth(p,14,0,1)),.2,.3),.03)
     elif n=='flush':q=T(1.8);add(t,noise(1.8,8)*np.sin(np.pi*(q/1.8)**.5),.16)
+    elif n=='train':
+        q=T(p);add(t,env(noise(p,40)*(.75+.25*np.sin(TT*1.7*q)),.2,.3),.09)
+        for i in range(int(p/.85)):add(t+i*.85,noise(.05,14,60),.3);add(t+i*.85+.14,noise(.05,14,60),.24)
+    elif n=='snore':
+        for i in range(int(p/1.7)+1):q=T(.8);add(t+i*1.7,noise(.8,60)*np.sin(np.pi*q/.8)*(.5+.5*np.sign(np.sin(TT*27*q))),.13)
+    elif n=='ring':
+        for i in range(8):add(t+i*.11,tone(1175 if i%2 else 988,.12,9,(1,.2)),.15)
+    elif n=='zip':add(t,sweep(500,2600,.35,.3)*np.sign(np.sin(TT*70*T(.35))),.1)
     elif n=='trombone':
         for k,(f,d) in enumerate(((233,.3),(220,.3),(208,.3),(196,.9))):
             q=T(d);ph=TT*np.cumsum(f*(1+.02*np.sin(TT*6*q)*(q>.12)))/sr;add(t+k*.33,sum(np.sin(ph*j)/j for j in range(1,8))*np.minimum(1,q*40)*np.minimum(1,(d-q)*12),.15)
