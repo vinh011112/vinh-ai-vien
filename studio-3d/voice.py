@@ -4,7 +4,7 @@ m=os.environ['TTS_MODEL']+'/';S=so.OfflineTtsSupertonicModelConfig(*[m+x for x i
 tts=so.OfflineTts(so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(supertonic=S,num_threads=2)));sr=44100
 # who: voice id, pitch, base speed   A potato, B boss, C mina, X ceo, Y anyone else
 CAST={'A':(5,1.07,1.12),'B':(9,.97,1.1),'C':(2,1.0,1.0),'X':(6,1,1.1),'Y':(1,1,1.05),'M':(1,.95,1.15),'G':(8,1,1.15)}
-SAY={'2시':'두 시','3년 전':'삼 년 전','3년':'삼 년','5만 원':'오만 원','5년':'오 년','87명':'팔십칠 명','7시':'일곱 시','10박스':'열 박스','40페이지':'사십 페이지','1장':'한 장','1칸':'한 칸','3일째':'삼 일째','3일':'삼 일','200명':'이백 명','10분':'십 분','40분':'사십 분','대! 머! 리~!':'대머리~!','감, 자, 대, 리.':'감자, 대리!','?!?!':'?!'}
+SAY={'5분':'오 분','2시':'두 시','3년 전':'삼 년 전','3년':'삼 년','5만 원':'오만 원','5년':'오 년','87명':'팔십칠 명','7시':'일곱 시','10박스':'열 박스','40페이지':'사십 페이지','1장':'한 장','1칸':'한 칸','3일째':'삼 일째','3일':'삼 일','200명':'이백 명','10분':'십 분','40분':'사십 분','대! 머! 리~!':'대머리~!','감, 자, 대, 리.':'감자, 대리!','?!?!':'?!'}
 def gen(text,who,speed):
     for a,b in SAY.items():text=text.replace(a,b)
     sid,p,b=CAST[who];g=so.GenerationConfig();g.sid=sid;g.num_steps=10;g.speed=float(b*speed/p);g.extra={'lang':'ko'};x=np.array(tts.generate(text,g).samples)

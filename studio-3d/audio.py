@@ -58,6 +58,16 @@ def SF(n,t,p):
     elif n=='rattle':
         for i in range(int(p/.11)):add(t+i*.11,noise(.04,6,45),.4);add(t+i*.11,sweep(210,120,.06,3),.2)
     elif n=='crowd':q=T(p);add(t,env(noise(p,22)*(.6+.4*smooth(p,9,0,1)),.2,.3),.07)
+    elif n=='hic':add(t,sweep(330,820,.13,1),.5);add(t+.11,noise(.05,6,50),.3)
+    elif n=='wind':q=T(p);add(t,env(noise(p,34)*(.45+.55*smooth(p,2.5,0,1)),.3,.4),.16)
+    elif n=='trot':
+        for i,k in enumerate((0,0,3,5,7,5,3,0,7,7,10,12,10,7,5,3)*3):
+            if i*.17>p:break
+            add(t+i*.17,tone(523*2**(k/12),.17,5,(1,.6,.4,.3)),.2)
+            if i%2==0:add(t+i*.17,sweep(140,60,.1,4),.3)
+    elif n=='march':
+        for i,(k,d) in enumerate(((0,.5),(5,.38),(5,.12),(5,.9),(0,.5),(7,.38),(4,.12),(5,.9))):
+            add(t+sum((.5,.38,.12,.9,.5,.38,.12,.9)[:i]),tone(392*2**(k/12),d+.3,3,(1,.5,.35,.2)),.17)
     elif n=='trombone':
         for k,(f,d) in enumerate(((233,.3),(220,.3),(208,.3),(196,.9))):
             q=T(d);ph=TT*np.cumsum(f*(1+.02*np.sin(TT*6*q)*(q>.12)))/sr;add(t+k*.33,sum(np.sin(ph*j)/j for j in range(1,8))*np.minimum(1,q*40)*np.minimum(1,(d-q)*12),.15)

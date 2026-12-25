@@ -1,6 +1,6 @@
 # 감자 대리 – kế hoạch 100 tập
 
-Trạng thái: tập 1 dựng riêng trong `ep001/`; tập 2–15 trong `episodes/`. Các tập còn lại mới có ý tưởng.
+Trạng thái: tập 1 dựng riêng trong `ep001/`; tập 2–20 trong `episodes/`. Các tập còn lại mới có ý tưởng.
 
 1. [x] Thang máy
 2. [x] Gửi nhầm nhóm chat
@@ -17,11 +17,11 @@ Trạng thái: tập 1 dựng riêng trong `ep001/`; tập 2–15 trong `episode
 13. [x] Mồ hôi nách trong buổi phỏng vấn
 14. [x] Tất thủng khi vào nhà hàng ngồi bệt
 15. [x] Kéo cánh cửa ghi PUSH
-16. [ ] Chia sẻ màn hình lộ tab tìm kiếm
-17. [ ] Chuông điện thoại xấu hổ trong đám cưới
-18. [ ] Nấc cụt khi thuyết trình
-19. [ ] Tắc bồn cầu nhà bạn gái
-20. [ ] Tóc giả của sếp bay mất
+16. [x] Chia sẻ màn hình lộ tab tìm kiếm
+17. [x] Chuông điện thoại xấu hổ trong đám cưới
+18. [x] Nấc cụt khi thuyết trình
+19. [x] Tắc bồn cầu nhà Mina
+20. [x] Tóc giả của sếp bay mất
 21. [ ] Ăn vụng đồ trong tủ lạnh công ty
 22. [ ] Giả vờ nhớ tên đồng nghiệp
 23. [ ] Nói "chúc ngon miệng" với bồi bàn hỏi lại
