@@ -99,7 +99,7 @@ const SEAT={office:.93,restroom:.96,meeting:.93,subway:.93,bbq:.92};let EP=null;
 // spoken lines: every bubble, chat message and caption; caption opts.v = 0 (silent) | 'B' (who) | ['C','other text']
 const SKIP=/^\((정적|말문이 막힘|심쿵|부들부들)\)$/,WHO={me:'A','미나':'C','부장님':'B','사장님':'X'};
 const clean=s=>s.replace(/\(\?\)/g,'').replace(/[()♥~“”ㅋ]/g,m=>m=='~'?'~':'').replace(/\n/g,' ').replace(/(\S)\. (?=\S\. |\S\.$)/g,'$1, ').trim();
-window.lines=()=>EP.shots.flatMap(s=>{const L=[],end=s.t0+s.d,put=(a,b,who,ko,inner,o={})=>{if(o.v===0||!ko||SKIP.test(ko))return;let w=who,tx=ko;if(typeof o.v=='string')w=o.v;if(Array.isArray(o.v))[w,tx]=o.v;tx=clean(tx);if(/[가-힣]/.test(tx))L.push({t:s.t0+a,end:Math.min(end,s.t0+b),who:w,text:tx,inner:inner&&w=='A'&&!o.v})};
+window.lines=()=>EP.shots.flatMap(s=>{const L=[],end=s.t0+s.d,put=(a,b,who,ko,inner,o={})=>{if(o.v===0||!ko||SKIP.test(ko))return;let w=who,tx=ko;if(typeof o.v=='string')w=o.v;if(Array.isArray(o.v))[w,tx]=o.v;tx=clean(tx);if(/[가-힣]/.test(tx))L.push({t:s.t0+a+(o.vd||0),end:Math.min(end,s.t0+b),who:w,text:tx,inner:inner&&w=='A'&&!o.v})};
  for(const c of s.cap||[])put(c[0],c[1],'A',c[2],!/!/.test(c[2])||/^\(/.test(c[2]),c[4]);for(const c of s.say||[])put(c[0],c[1],c[2],c[3],false,c[5]);
  for(const f of s.fx||[])if(f[0]=='chat')for(const m of f[3].msgs)if(m.t>0)put((f[1]||0)+m.t+.1,99,WHO[m.who]||'Y',m.ko,true,{v:m.v});return L.sort((a,b)=>a.t-b.t)});
 let LIP=null;window.setLip=o=>{LIP=o};
