@@ -16,6 +16,30 @@ def gen(text,who,speed):
         run=run+1 if e[k] else 0
         if run>int(.28*sr):keep[k]=False
     x=x[keep];r=np.sqrt((x[abs(x)>.02]**2).mean());return x*min(6,.15/r)
+# optional listening check ($ASR_MODEL = faster-whisper dir): unclear lines are spoken again, the clearest take wins
+import re,difflib
+asr=None
+if os.environ.get('ASR_MODEL'):
+    from faster_whisper import WhisperModel
+    asr=WhisperModel(os.environ['ASR_MODEL'],device='cpu',compute_type='int8',cpu_threads=2)
+NUM=[('오백억','500억'),('백억','100억'),('오백만','500만'),('오만','5만'),('이백','200'),('팔십칠','87')]
+def norm(t):
+    for a,b in SAY.items():t=t.replace(a,b)
+    for a,b in NUM:t=t.replace(b,a)
+    return re.sub('[^가-힣0-9]','',t)
+def clear(x,text):
+    c=np.pad(x,(8000,20000));c=np.interp(np.arange(0,len(c),sr/16000),np.arange(len(c)),c).astype('float32')
+    return difflib.SequenceMatcher(None,norm(text),norm(''.join(q.text for q in asr.transcribe(c,language='ko',beam_size=3)[0]))).ratio()
+gen0=gen
+def gen(text,who,speed):
+    x=gen0(text,who,speed)
+    if not asr or len(norm(text))<3:return x
+    best=(clear(x,text),x)
+    for k in range(5):
+        if best[0]>=.8:break
+        y=gen0(text,who,speed*(1,.92,1,.85,.92)[k]);best=max(best,(clear(y,text),y),key=lambda b:b[0])
+    if best[0]<.7:print('  unclear %.2f'%best[0],who,text)
+    return best[1]
 L=json.load(open(sys.argv[1]));T=max(l['end'] for l in L)+3;out=np.zeros(int(T*sr));cur=0;lip={k:[0]*int(T*24) for k in'ABC'};bad=0
 for l in L:
     t=max(l['t']+.05,cur+.06);room=l['end']+.12-t;x=gen(l['text'],l['who'],1)

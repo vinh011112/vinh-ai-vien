@@ -1,6 +1,6 @@
 # 감자 대리 – kế hoạch 100 tập
 
-Trạng thái: tập 1 dựng riêng trong `ep001/`; tập 2–20 trong `episodes/`. Các tập còn lại mới có ý tưởng.
+Trạng thái: tập 1 dựng riêng trong `ep001/`; tập 2–25 trong `episodes/`. Các tập còn lại mới có ý tưởng.
 
 1. [x] Thang máy
 2. [x] Gửi nhầm nhóm chat
@@ -22,11 +22,11 @@ Trạng thái: tập 1 dựng riêng trong `ep001/`; tập 2–20 trong `episode
 18. [x] Nấc cụt khi thuyết trình
 19. [x] Tắc bồn cầu nhà Mina
 20. [x] Tóc giả của sếp bay mất
-21. [ ] Ăn vụng đồ trong tủ lạnh công ty
-22. [ ] Giả vờ nhớ tên đồng nghiệp
-23. [ ] Nói "chúc ngon miệng" với bồi bàn hỏi lại
-24. [ ] Nói xấu người đang đứng sau
-25. [ ] Đi nhầm nhà vệ sinh
+21. [x] Ăn vụng đồ trong tủ lạnh công ty
+22. [x] Giả vờ nhớ tên đồng nghiệp
+23. [x] Nói "chúc ngon miệng" với bồi bàn hỏi lại
+24. [x] Nói xấu người đang đứng sau
+25. [x] Đi nhầm nhà vệ sinh
 26. [ ] Ợ to trong buổi xem mắt
 27. [ ] Mùi chân khi cởi giày
 28. [ ] Thẻ bị từ chối khi khoe mời cả nhóm
@@ -111,4 +111,6 @@ Giọng tiếng Hàn: Supertonic 3 của Supertone (mô hình theo giấy phép 
 - `pip install sherpa-onnx numpy`
 - Mô hình: ghép từ gói npm `@3sln/donki-lle-voice-multi`, `-2`, `-3` (0.1.1); thứ tự các phần nằm trong `voice.js`, nội dung mỗi phần là base64.
 - `export TTS_PY=<python> TTS_MODEL=<thư mục mô hình>` rồi chạy `render.sh`. Miệng nhân vật tự khớp theo tiếng (`lip.json`).
+- `export ASR_MODEL=<thư mục Whisper small dạng CTranslate2>` (gói npm `@skillninja/shortmovie-telop-model-p0…p3`, `pip install faster-whisper`): câu nào máy nghe không rõ sẽ tự đọc lại.
+- Sửa một câu trong tập đã xuất: `$TTS_PY patch.py ep018 "câu"` rồi `bash redraw.sh ep018`.
 - Trong kịch bản, tùy chọn `v` của phụ đề: `0` = không đọc, `'C'` = Mina đọc, `['B','lời khác']` = đổi lời.
