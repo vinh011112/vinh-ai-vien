@@ -1,0 +1,1 @@
+{"name":"gamja-studio","private":true,"scripts":{"render":"bash render.sh"},"dependencies":{"three":"*","esbuild":"*","@fontsource/black-han-sans":"*","@fontsource/noto-sans-kr":"*"}}
