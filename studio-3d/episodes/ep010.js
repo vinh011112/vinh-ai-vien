@@ -11,6 +11,6 @@ export default{id:'ep010',title:'지하철에서 옆사람 어깨에 기대 잤�
 {d:4,set:'subway',cam:'two:A,B',mood:'sad',cast:{A:{...A,pose:'sleep',face:'sleep'},B:{...B,face:'bliss'}},a:tr(4),cap:[[.3,4,'부장님은 내릴 역을\n지나쳤다','He let his own stop go by.']]},
 {d:3.6,set:'subway',cam:'cu:A',mood:'none',cast:{A:{...A,pose:[[0,'sleep'],[.9,'stand']],face:[[0,'sleep'],[.9,'calm'],[1.7,'shock']],look:[[0,0],[1.4,-.6]]}},cap:[[1.9,3.6,'부, 부장님?!','B-b-boss?!',{size:150,jit:5}]]},
 {d:3.6,set:'subway',cam:'two:A,B',mood:'jazz',cast:{A:{...A,pose:'bow',face:'cry'},B:{at:[-.62,-.1],sit:1,pose:'nod',face:'sleep'}},a:[[0,'snore',3.4]],cap:[[.4,3.6,'이번엔 부장님이 잔다','Now HE is asleep.']]},
-{d:3.8,set:'subway',cam:'cu:A',mood:'tense',cast:{A:{...A,pose:'think',face:'worry'}},a:[[.2,'ding']],cap:[[.4,3.8,'“종점입니다”','“Final stop. All passengers off.”',{size:140}]]},
+{d:3.8,set:'subway',cam:'cu:A',mood:'tense',cast:{A:{...A,pose:'think',face:'worry'}},a:[[.2,'ding']],cap:[[.4,3.8,'“종점입니다”','“Final stop. All passengers off.”',{size:140,v:['M','종점입니다']}]]},
 {d:3.6,set:'subway',cam:'two:A,B',mood:'none',cast:{A:{...A,pose:'cheeks',face:'scream'},B:{...B,pose:'cheeks',face:'scream'}},shake:.04,fx:[['lines']],cap:[[.2,3.6,'막차였다','That was the last train.',{size:160,col:'#ff6b57'}]]},
 {d:5.4,set:'subway',cam:'two:A,B',mood:'sad',dark:.7,cast:{A:{...A,pose:'sleep',face:'sleep'},B:{...B,pose:'stand',face:'sleep'}},a:[[0,'snore',5]],cap:[[.5,5.4,'둘이 역에서 밤을 새웠다\n다음 화에 계속','We spent the night at the station. To be continued…']]}]};

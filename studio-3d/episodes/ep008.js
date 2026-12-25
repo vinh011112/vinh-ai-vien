@@ -4,7 +4,7 @@ export default{id:'ep008',title:'나한테 손 흔든 줄 알았다',shots:[
 {d:3.6,set:'hall',cam:'cu:A',mood:'party',cast:{A:{...A,face:[[0,'calm'],[.7,'love']]}},a:[[.7,'sparkle']],cap:[[.9,3.6,'드디어 봄이 왔다','Spring has finally come.',{col:'#ff9ec4'}]]},
 {d:3.8,set:'hall',cam:'mid:A',mood:'party',cast:{A:{...A,pose:'wave',face:'grin'}},say:[[.3,3.8,'A','미나 씨~! 안녕~!','Mina~! Hiii~!']]},
 {d:4,set:'hall',cam:'two:B,A',mood:'none',cast:{A:{at:[.65,-.1],pose:'wave',face:[[0,'grin'],[1.8,'stare']],look:[[0,0],[1.4,'B']]},B:{at:[-.8,-.6],pose:'wave',face:'grin'}},a:[[1.4,'scratch']],cap:[[2,4,'(내 뒤에 부장님)','(She was waving at HIM.)']]},
-{d:3,set:'hall',cam:'cu:C',mood:'none',cast:{C:{...C,face:'flat'}},cap:[[.3,3,'누구세요?','…And you are?',{size:150}]]},
+{d:3,set:'hall',cam:'cu:C',mood:'none',cast:{C:{...C,face:'flat'}},cap:[[.3,3,'누구세요?','…And you are?',{size:150,v:'C'}]]},
 {d:3.4,set:'hall',cam:'cu:A',mood:'panic',cast:{A:{...A,pose:'wave',face:'shock'}},shake:.02,cap:[[.2,3.4,'이 손을\n어떻게 내리지?!','How do I put this hand down?!']]},
 {d:4,set:'hall',cam:'mid:A',mood:'panic',cast:{A:{...A,pose:[[0,'wave'],[.8,'stretch']],face:'talkBig'}},say:[[.9,4,'A','아~ 스트레칭! 스트레칭!',"Ahh~ stretching! Just stretching!"]]},
 {d:3.8,set:'hall',cam:'mid:A',mood:'panic',cast:{A:{...A,pose:'squat',face:'scream'}},cap:[[.2,3.8,'하나! 둘! 하나! 둘!','One! Two! One! Two!',{jit:4}]]},

@@ -68,6 +68,7 @@ def SF(n,t,p):
     elif n=='song':
         ml=[392,440,494,392,494,587,523,494,440,494,440,392];k=0
         for i in range(int(p/.27)):
+            if VO:add(t+i*.27,tone(ml[i%12]*2,.3,7),.08);continue
             q=T(.25);f=ml[i%12]*.62;ph=np.cumsum(f*(1+.035*np.sin(TT*6*q)))/sr;x=np.exp(-((ph%1)*3))-.3;add(t+i*.27,env(np.convolve(x,np.ones(10)/10,'same'),.03,.05),.27)
     else: raise SystemExit('unknown sound '+n)
 key=2**(rng.integers(-3,4)/12)
@@ -104,15 +105,19 @@ for s in ev:
         if runs and runs[-1][0]==s['mood'] and abs(runs[-1][2]-s['t'])<.01:runs[-1][2]=s['t']+s['d']
         else:runs.append([s['mood'],s['t'],s['t']+s['d']])
 for r in runs:music(*r)
+VO=len(sys.argv)>4
 P={'A':185,'B':112,'C':265}
 for s in ev:
     t=s['t']
     for x in s['a']:SF(x[1],t+x[0],x[2] if len(x)>2 else None)
-    for a,w,n in s['say']:babble(t+a+.05,min(16,max(3,n)),P[w],{'A':.17,'B':.34,'C':.15}[w])
+    for a,w,n in ([] if VO else s['say']):babble(t+a+.05,min(16,max(3,n)),P[w],{'A':.17,'B':.34,'C':.15}[w])
     for a in s['cap']:
-        if t+a>0:add(t+a,sweep(380,880,.09,1.5),.1)
+        if t+a>0 and not VO:add(t+a,sweep(380,880,.09,1.5),.1)
     for a,me in s['msgs']:add(t+a,tone(988 if me else 740,.16,16),.22);add(t+a+.07,tone(1319 if me else 988,.2,14),.2)
     for a in s['shock']:SF('sting',t+a,1)
 L+=noise(D,90)[:N]*.012
+if VO:
+    w=wave.open(sys.argv[4]);V=np.frombuffer(w.readframes(w.getnframes()),'<i2')/32768;V=np.pad(V,(0,max(0,N-len(V))))[:N]
+    k=int(.12*sr);act=np.convolve((np.convolve(abs(V),np.ones(882)/882,'same')>.012).astype(float),np.ones(k)/k,'same');L=L/max(1,abs(L).max())*(1-.68*np.clip(act*1.5,0,1))*.8+V*1.25
 L=np.tanh(L*1.25);L*=.86/abs(L).max();L[-2200:]*=np.linspace(1,0,2200)
 w=wave.open(sys.argv[2],'wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(sr);w.writeframes((L*32767).astype('<i2').tobytes())

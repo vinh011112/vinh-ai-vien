@@ -4,7 +4,7 @@ export default{id:'ep005',title:'부장님 이에 시금치가 꼈다',shots:[
 {d:3.6,set:'bbq',cam:'wide',mood:'party',props:['chopA','chopB','chopC'],cast:{A:{...A,pose:'eat',face:'grin'},B:{...B,pose:'eat',face:'grin'},C:{...C,pose:'eat',face:'flat'}},a:[[0,'sizzle',3.6]],cap:[[0,3.6,'즐거운(?) 회식 날','A "fun" team dinner.']]},
 {d:4,set:'bbq',cam:'cu:B',mood:'party',cast:{A,B:{...B,pose:'laugh',face:'spinTalk'},C},say:[[.3,4,'B','오늘 내 발표 최고였지?','My presentation was the best, right?']]},
 {d:2.8,set:'bbq',cam:'cu:A',mood:'none',cast:{A:{...A,pose:'table',face:[[0,'grin'],[.5,'shock']],look:-.4},B,C},a:[[.1,'scratch']],cap:[[.7,2.8,'이에 시금치!!!','SPINACH! IN HIS TEETH!',{col:'#7ed957'}]]},
-{d:4,set:'bbq',cam:'two:A,C',mood:'sneaky',cast:{A:{...A,pose:'think',face:'worry',look:'C'},C:{...C,pose:'table',face:'stare',look:'A'}},cap:[[.2,2,'말해?','Do we tell him?',{size:150}],[2,4,'말아?','…Or not?',{size:150}]]},
+{d:4,set:'bbq',cam:'two:A,C',mood:'sneaky',cast:{A:{...A,pose:'think',face:'worry',look:'C'},C:{...C,pose:'table',face:'stare',look:'A'}},cap:[[.2,2,'말해?','Do we tell him?',{size:150}],[2,4,'말아?','…Or not?',{size:150,v:'C'}]]},
 {d:4,set:'bbq',cam:'two:A,B',mood:'sneaky',cast:{A:{...A,pose:'pointTooth',face:'grin',look:'B'},B:{...B,pose:'think',face:'calm',look:'A'}},cap:[[.2,4,'신호를 보낸다','Sending secret signals.']]},
 {d:3.8,set:'bbq',cam:'cu:B',mood:'none',cast:{A,B:{...B,pose:'laugh',face:'spinTalk'},C},a:[[.2,'sparkle']],say:[[.3,3.8,'B','아~ 내 이가 예쁘다고?','Ahh, you think my teeth are pretty?']]},
 {d:3.6,set:'bbq',cam:'wide',mood:'party',props:['phoneB'],cast:{A:{...A,pose:'panic',face:'scream'},B:{...B,pose:'selfie',face:'spinach'},C:{...C,pose:'cheeks',face:'shock'}},a:[[2.2,'shutter']],fx:[['flash',2.2]],say:[[.2,2.1,'B','자, 다 같이 셀카!','Group selfie!']]},
@@ -14,5 +14,5 @@ export default{id:'ep005',title:'부장님 이에 시금치가 꼈다',shots:[
 {d:3.4,set:'bbq',cam:'two:A,C',mood:'none',cast:{A:{...A,pose:'slump',face:'talk'},C:{...C,pose:'table',face:'flat'}},say:[[.3,3.4,'A','…아침 발표부터요','…Since your morning speech.']]},
 {d:4.4,set:'bbq',cam:'cu:B',mood:'sad',cast:{A,B:{...B,pose:'cheeks',face:[[0,'dead'],[2.2,'cry']]},C},a:[[0,'thud']],cap:[[.4,4.4,'투자자 200명 앞이었다','There were 200 investors.']]},
 {d:3.8,set:'bbq',cam:'two:A,B',mood:'jazz',cast:{A:{...A,pose:'laugh',face:'spinach',look:'B'},B:{...B,pose:'stand',face:[[0,'cry'],[1.8,'stare']],look:'A'}},cap:[[.2,1.8,'괜찮아요~ 하하!',"It's fine! Haha!"],[1.9,3.8,'(너도 꼈어)','(You have it too.)',{col:'#7ed957'}]]},
-{d:3.4,set:'bbq',cam:'cu:C',mood:'none',cast:{A,C:{...C,pose:'cross',face:[[0,'flat'],[1.5,'spinach']]}},a:[[1.5,'sting']],cap:[[.2,1.5,'한심하다','Pathetic.'],[1.6,3.4,'!!!','',{size:220,col:'#7ed957'}]]},
+{d:3.4,set:'bbq',cam:'cu:C',mood:'none',cast:{A,C:{...C,pose:'cross',face:[[0,'flat'],[1.5,'spinach']]}},a:[[1.5,'sting']],cap:[[.2,1.5,'한심하다','Pathetic.',{v:'C'}],[1.6,3.4,'!!!','',{size:220,col:'#7ed957'}]]},
 {d:4.6,set:'bbq',cam:'wide',mood:'party',cast:{A:{...A,pose:'laugh',face:'spinach'},B:{...B,pose:'laugh',face:'spinach'},C:{...C,pose:'table',face:'spinach'}},a:[[0,'shutter'],[.3,'tada']],fx:[['flash',0]],cap:[[.6,4.6,'전원 시금치\n다음 화에 계속','Team Spinach. To be continued…']]}]};

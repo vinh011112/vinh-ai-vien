@@ -96,14 +96,23 @@ const FX={chat,mic,lines:(q,t)=>lines(t),flash:(q,t)=>{const k=1-ss(0,.45,q);g.f
 const hemi=new THREE.HemisphereLight('#fff6e6','#84776a',.95);S.add(hemi);const key=new THREE.DirectionalLight('#fff0d6',1.7);key.position.set(-2.4,7.5,7);key.castShadow=true;key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-5,right:5,top:6,bottom:-3,far:22});key.shadow.normalBias=.025;key.shadow.bias=-.0004;S.add(key);
 // ================= DRAW =================
 const SEAT={office:.93,restroom:.96,meeting:.93,subway:.93,bbq:.92};let EP=null;
-export function load(id){const E=EPS.find(e=>e.id==id);let t=0;EP={...E,shots:E.shots.map(s=>{const r={...s,t0:t};t+=s.d;return r})};EP.dur=t;return t}
+// spoken lines: every bubble, chat message and caption; caption opts.v = 0 (silent) | 'B' (who) | ['C','other text']
+const SKIP=/^\((정적|말문이 막힘|심쿵|부들부들)\)$/,WHO={me:'A','미나':'C','부장님':'B','사장님':'X'};
+const clean=s=>s.replace(/\(\?\)/g,'').replace(/[()♥~“”ㅋ]/g,m=>m=='~'?'~':'').replace(/\n/g,' ').replace(/(\S)\. (?=\S\. |\S\.$)/g,'$1, ').trim();
+window.lines=()=>EP.shots.flatMap(s=>{const L=[],end=s.t0+s.d,put=(a,b,who,ko,inner,o={})=>{if(o.v===0||!ko||SKIP.test(ko))return;let w=who,tx=ko;if(typeof o.v=='string')w=o.v;if(Array.isArray(o.v))[w,tx]=o.v;tx=clean(tx);if(/[가-힣]/.test(tx))L.push({t:s.t0+a,end:Math.min(end,s.t0+b),who:w,text:tx,inner:inner&&w=='A'&&!o.v})};
+ for(const c of s.cap||[])put(c[0],c[1],'A',c[2],!/!/.test(c[2])||/^\(/.test(c[2]),c[4]);for(const c of s.say||[])put(c[0],c[1],c[2],c[3],false,c[5]);
+ for(const f of s.fx||[])if(f[0]=='chat')for(const m of f[3].msgs)if(m.t>0)put((f[1]||0)+m.t+.1,99,WHO[m.who]||'Y',m.ko,true,{v:m.v});return L.sort((a,b)=>a.t-b.t)});
+let LIP=null;window.setLip=o=>{LIP=o};
+// mouth follows the recorded voice (24 fps envelope); a silent speaker keeps the mouth shut
+function lipsync(k,t,f){const a=LIP&&LIP[k];if(!a)return f;const v=a[Math.round(t*24)]||0,m=f.mouth;if(v>0){if(m=='cry')return{...f,mo:v*1.6-.4};if(v<.16)return{...f,mouth:'flat'};return v>.62||m=='scream'&&v>.3?{...f,mouth:'scream',mo:v*1.7-1.1}:{...f,mouth:'o',mo:v*4-.9}}return f}
+export function load(id){LIP=null;const E=EPS.find(e=>e.id==id);let t=0;EP={...E,shots:E.shots.map(s=>{const r={...s,t0:t};t+=s.d;return r})};EP.dur=t;return t}
 function draw(t){const s=EP.shots.findLast(x=>t>=x.t0-1e-6),q=t-s.t0;for(const k in setG)setG[k].visible=false;getSet(s.set).visible=true;for(const k in PR)PR[k].visible=(s.props||[]).includes(k);
  for(const k in CH){const c=CH[k],d=s.cast[k];c.K.visible=!!d;if(!d)continue;const J=c.J;J.reset();J.nose.scale.setScalar({A:1,B:1.08,C:.55}[k]);c.K.rotation.set(0,0,0);c.K.scale.set(1,1,1);let[x,z]=d.at;if(d.to){const w=ss(d.go?.[0]??0,d.go?.[1]??1,q);x=lerp(x,d.to[0],w);z=lerp(z,d.to[1],w)}c.K.position.set(x,0,z);
   J.body.scale.y=1+.008*sin(t*2.6+x);const[pn,pt]=at(d.pose||'stand',q),[fn,ft]=at(d.face||'calm',q),[lk]=at(d.look??0,q);
   if(d.sit){c.K.position.y=SEAT[s.set]+.17-1;for(const n of['L','R']){J['leg_'+n].rotation.set(-PI/2+.05,0,n=='L'?-.08:.08);J['shin_'+n].rotation.x=PI/2-.08}}else if(d.to&&q>(d.go?.[0]??0)&&q<(d.go?.[1]??1)){const w=sin(q*11);J.leg_L.rotation.x=w*.5;J.leg_R.rotation.x=-w*.5;J.shin_L.rotation.x=Math.max(0,-w)*.6;J.shin_R.rotation.x=Math.max(0,w)*.6;J.arm_L.rotation.x=-w*.35;J.arm_R.rotation.x=w*.35;c.K.position.y=Math.abs(cos(q*11))*.05}
   if(d.ry)c.K.rotation.y=d.ry;if(typeof lk=='number')J.head.rotation.y=lk;else if(CH[lk]){const o=s.cast[lk];J.head.rotation.y=clamp((o.at[0]-x)*2,-.95,.95)}
   POSE[pn](J,t,q-pt);if(d.rise)c.K.position.y-=lerp(1.4,0,ss(d.rise[0],d.rise[1],q));
-  let f=FACE[fn](t,q-ft,J.kind);if(ft>0){const u=q-ft;c.K.scale.y*=1+Math.exp(-u*9)*sin(u*30)*.07}if(sin(t*1.9+{A:0,B:2,C:4}[k])>.988&&f.oL>.3&&f.oL<=1.05)f={...f,oL:.03,oR:.03};if(d.f)f={...f,...d.f};J.grey(d.grey??(f.grey||0));J.pose({px:0,py:0,...f})
+  let f=FACE[fn](t,q-ft,J.kind);if(ft>0){const u=q-ft;c.K.scale.y*=1+Math.exp(-u*9)*sin(u*30)*.07}if(sin(t*1.9+{A:0,B:2,C:4}[k])>.988&&f.oL>.3&&f.oL<=1.05)f={...f,oL:.03,oR:.03};if(d.f)f={...f,...d.f};const vf=LIP?.[k];if(vf&&['talk','talkBig','spinTalk','sing'].includes(fn)&&!(vf[Math.round(t*24)]>0))f={...f,mouth:fn=='spinTalk'?'grin':fn=='sing'?'bliss':'flat'};f=lipsync(k,t,f);J.grey(d.grey??(f.grey||0));J.pose({px:0,py:0,...f})
   if(d.nose)J.nose.scale.setScalar(d.nose);c.M.nose.color.set(d.noseC||{A:'#d4855a',B:'#d8604a',C:'#d4855a'}[k])}
  // camera
  const[cm]=at(s.cam||'wide',q),[ty,wh]=cm.split(':'),ct0=at(s.cam||'wide',q)[1],u=(q-ct0)/s.d,hy=k=>CH[k].K.position.y+2.42;let cp,ct;

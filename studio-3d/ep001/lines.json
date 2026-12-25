@@ -1,0 +1,121 @@
+[
+{
+"t": 0.1,
+"end": 3.6,
+"who": "A",
+"text": "퇴근길 엘리베이터. 배가 심상치 않다",
+"inner": true
+},
+{
+"t": 4,
+"end": 6.6,
+"who": "A",
+"text": "아무도 없지?",
+"inner": false
+},
+{
+"t": 6.7,
+"end": 8.2,
+"who": "A",
+"text": "지금이다",
+"inner": true
+},
+{
+"t": 12.5,
+"end": 14.6,
+"who": "A",
+"text": "하… 살았다",
+"inner": false
+},
+{
+"t": 15.5,
+"end": 16.4,
+"who": "A",
+"text": "어?",
+"inner": false
+},
+{
+"t": 16.4,
+"end": 19,
+"who": "A",
+"text": "안 돼 안 돼 안 돼",
+"inner": false
+},
+{
+"t": 20.4,
+"end": 22.4,
+"who": "B",
+"text": "오, 감자 대리!",
+"inner": false
+},
+{
+"t": 22.5,
+"end": 23.9,
+"who": "A",
+"text": "망했다",
+"inner": true
+},
+{
+"t": 32.2,
+"end": 35,
+"who": "C",
+"text": "안경에 김 서림",
+"inner": false
+},
+{
+"t": 35.5,
+"end": 37.6,
+"who": "A",
+"text": "들켰다",
+"inner": true
+},
+{
+"t": 38.2,
+"end": 39.7,
+"who": "A",
+"text": "부장님…?",
+"inner": false
+},
+{
+"t": 41.3,
+"end": 44.1,
+"who": "B",
+"text": "나 아니야!!!",
+"inner": false
+},
+{
+"t": 45.9,
+"end": 48.4,
+"who": "A",
+"text": "구조까지 사십 분",
+"inner": true
+},
+{
+"t": 50.9,
+"end": 52.2,
+"who": "A",
+"text": "설마…",
+"inner": true
+},
+{
+"t": 52.3,
+"end": 54.6,
+"who": "A",
+"text": "죄송합니다…",
+"inner": false
+},
+{
+"t": 56.3,
+"end": 58.2,
+"who": "B",
+"text": "살려줘!!!",
+"inner": false
+},
+{
+"t": 58.3,
+"end": 60,
+"who": "A",
+"text": "다음 화에 계속",
+"inner": true
+}
+]

@@ -1,3 +1,4 @@
+import sys
 import numpy as np, wave
 sr=44100;D=60;N=sr*D;L=np.zeros(N);rng=np.random.default_rng(8);TT=2*np.pi
 def add(t,x,g=1):
@@ -70,6 +71,7 @@ add(19.05,tone(98,1.1,2.5,(1,.7,.5,.3)),.3)
 def babble(t,n,f,g=.16,sp=.105):
     for i in range(n):
         d=sp*.85;q=T(d);ff=f*rng.uniform(.85,1.25);p=np.cumsum(ff*(1+.1*np.sin(np.pi*q/d)))/sr;x=np.exp(-((p%1)*4))-.2;x=np.convolve(x,np.ones(14)/14,'same');add(t+i*sp,env(x,.012,.03),g)
+if len(sys.argv)>1:babble=lambda *a:None
 babble(20.45,6,115,.4)
 for i in range(3):
     for k in range(4):
@@ -107,6 +109,9 @@ add(58.25,fart(.22,150,200),.45)
 for i,(f,d) in enumerate(((698,.16),(784,.16),(880,.16),(1047,.7))):add(58.75+i*.15,tone(f,d,4,(1,.3,.2)),.16)
 add(59.2,tone(174.6,.75,4),.2)
 for t in(15.5,24.2,32.2,35.5,45.9,56.3):pop(t,.12)
+if len(sys.argv)>1:  # voice track: audio.py voice.wav
+    w=wave.open(sys.argv[1]);V=np.frombuffer(w.readframes(w.getnframes()),'<i2')/32768;V=np.pad(V,(0,max(0,len(L)-len(V))))[:len(L)]
+    k=int(.12*sr);act=np.convolve((np.convolve(abs(V),np.ones(882)/882,'same')>.012).astype(float),np.ones(k)/k,'same');L=L/max(1,abs(L).max())*(1-.68*np.clip(act*1.5,0,1))*.8+V*1.25
 L=np.tanh(L*1.25);L*=.86/abs(L).max();L[-1500:]*=np.linspace(1,0,1500)
 w=wave.open('a.wav','wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(sr);w.writeframes((L*32767).astype('<i2').tobytes())
 for a in range(0,60,5):print(a,round(20*np.log10(np.sqrt((L[a*sr:(a+5)*sr]**2).mean())),1),end=' | ')

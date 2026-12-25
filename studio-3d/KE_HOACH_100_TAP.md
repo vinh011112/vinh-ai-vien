@@ -1,17 +1,17 @@
 # 감자 대리 – kế hoạch 100 tập
 
-Trạng thái: tập 1 dựng riêng trong `ep001/`; tập 2–5 trong `episodes/`. Các tập còn lại mới có ý tưởng.
+Trạng thái: tập 1 dựng riêng trong `ep001/`; tập 2–10 trong `episodes/`. Các tập còn lại mới có ý tưởng.
 
 1. [x] Thang máy
 2. [x] Gửi nhầm nhóm chat
 3. [x] Hết giấy vệ sinh
 4. [x] Quên tắt mic
 5. [x] Rau dính răng
-6. [ ] Khóa quần mở cả ngày
-7. [ ] Bụng kêu giữa phòng im lặng
-8. [ ] Vẫy tay lại với người không vẫy mình
-9. [ ] Gọi sếp là "mẹ"
-10. [ ] Ngủ gật trên vai người lạ ở tàu điện
+6. [x] Khóa quần mở cả ngày
+7. [x] Bụng kêu giữa phòng im lặng
+8. [x] Vẫy tay lại với người không vẫy mình
+9. [x] Gọi sếp là "mẹ"
+10. [x] Ngủ gật trên vai người lạ ở tàu điện
 11. [ ] Lỡ like ảnh cũ 3 năm của người yêu cũ
 12. [ ] Hắt hơi văng cơm vào sếp
 13. [ ] Mồ hôi nách trong buổi phỏng vấn
@@ -105,3 +105,10 @@ Trạng thái: tập 1 dựng riêng trong `ep001/`; tập 2–5 trong `episodes
 
 ## Cách dựng
 `npm i && bash build.sh && bash render.sh ep002` → `out/ep002.mp4` (cần Playwright + Chromium, ffmpeg, Python numpy).
+
+## Giọng nhân vật
+Giọng tiếng Hàn: Supertonic 3 của Supertone (mô hình theo giấy phép OpenRAIL-M), chạy trên máy, không tốn credit. Phân vai ở `CAST` trong `voice.py`.
+- `pip install sherpa-onnx numpy`
+- Mô hình: ghép từ gói npm `@3sln/donki-lle-voice-multi`, `-2`, `-3` (0.1.1); thứ tự các phần nằm trong `voice.js`, nội dung mỗi phần là base64.
+- `export TTS_PY=<python> TTS_MODEL=<thư mục mô hình>` rồi chạy `render.sh`. Miệng nhân vật tự khớp theo tiếng (`lip.json`).
+- Trong kịch bản, tùy chọn `v` của phụ đề: `0` = không đọc, `'C'` = Mina đọc, `['B','lời khác']` = đổi lời.

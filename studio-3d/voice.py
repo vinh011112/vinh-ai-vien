@@ -1,0 +1,37 @@
+# voice.py lines.json out.wav [lip.json] : Korean character voices with Supertonic 3 (local, free). Needs sherpa-onnx, numpy; model dir in $TTS_MODEL
+import sherpa_onnx as so,numpy as np,json,sys,os,wave
+m=os.environ['TTS_MODEL']+'/';S=so.OfflineTtsSupertonicModelConfig(*[m+x for x in('duration_predictor.onnx','text_encoder.onnx','vector_estimator.onnx','vocoder.onnx','tts.json','unicode_indexer.bin','voice.bin')])
+tts=so.OfflineTts(so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(supertonic=S,num_threads=2)));sr=44100
+# who: voice id, pitch, base speed   A potato, B boss, C mina, X ceo, Y anyone else
+CAST={'A':(5,1.07,1.12),'B':(9,.97,1.1),'C':(2,1.0,1.0),'X':(6,1,1.1),'Y':(8,1,1.15),'M':(1,.95,1.15)}
+SAY={'87명':'팔십칠 명','7시':'일곱 시','10박스':'열 박스','40페이지':'사십 페이지','1장':'한 장','1칸':'한 칸','3일째':'삼 일째','3일':'삼 일','200명':'이백 명','10분':'십 분','40분':'사십 분','대! 머! 리~!':'대머리~!','감, 자, 대, 리.':'감자, 대리!','?!?!':'?!'}
+def gen(text,who,speed):
+    for a,b in SAY.items():text=text.replace(a,b)
+    sid,p,b=CAST[who];g=so.GenerationConfig();g.sid=sid;g.num_steps=10;g.speed=float(b*speed/p);g.extra={'lang':'ko'};x=np.array(tts.generate(text,g).samples)
+    x=np.interp(np.arange(0,len(x)-1,p),np.arange(len(x)),x);e=np.convolve(abs(x),np.ones(441)/441,'same');i=np.where(e>.02*max(.3,abs(x).max()))[0]
+    x=x[max(0,i[0]-600):i[-1]+2600].copy();n=min(400,len(x)//4);x[:n]*=np.linspace(0,1,n);x[-2000:]*=np.linspace(1,0,2000)
+    # keep comic pauses short
+    e=np.convolve(abs(x),np.ones(882)/882,'same')<.012*max(.3,abs(x).max())/.3;keep=np.ones(len(x),bool);run=0
+    for k in range(len(x)):
+        run=run+1 if e[k] else 0
+        if run>int(.28*sr):keep[k]=False
+    x=x[keep];r=np.sqrt((x[abs(x)>.02]**2).mean());return x*min(6,.15/r)
+L=json.load(open(sys.argv[1]));T=max(l['end'] for l in L)+3;out=np.zeros(int(T*sr));cur=0;lip={k:[0]*int(T*24) for k in'ABC'};bad=0
+for l in L:
+    t=max(l['t']+.05,cur+.06);room=l['end']+.12-t;x=gen(l['text'],l['who'],1)
+    if len(x)/sr>room:x=gen(l['text'],l['who'],min(1.35,len(x)/sr/max(.3,room)*1.04))
+    d=len(x)/sr
+    if d>room+.12:bad+=1;print('  LONG %.2fs over'%(d-room),l['who'],l['text'],'@%.1f'%l['t'])
+    if '!!' in l['text']:x=np.tanh(x*1.7)*.8
+    if l['inner']:
+        for dl,gg in((.023,.22),(.041,.16),(.067,.1)):
+            k=int(dl*sr);y=np.zeros(len(x)+k);y[k:]=x;y[:len(x)]*=1;x=np.pad(x,(0,k))+y*gg
+    i=int(t*sr);out[i:i+len(x)]+=x[:len(out)-i]
+    if not l['inner'] and l['who'] in lip:
+        for f in range(int(t*24),min(int((t+d)*24)+1,len(lip['A']))):
+            a=int((f/24-t)*sr);w=x[max(0,a-500):a+900];lip[l['who']][f]=round(float(min(1,np.sqrt((w**2).mean()+1e-9)/.24)),2)+.01 if len(w) else 0
+    cur=t+d;l['at'],l['dur']=round(t,2),round(d,2)
+p=abs(out).max();out=np.tanh(out/max(p,.6)*1.1)*.8
+w=wave.open(sys.argv[2],'wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(sr);w.writeframes((out*32767).astype('<i2').tobytes())
+if len(sys.argv)>3:json.dump(lip,open(sys.argv[3],'w'))
+json.dump(L,open(sys.argv[1].replace('.json','_timed.json'),'w'),ensure_ascii=False);print(os.path.dirname(sys.argv[1]),len(L),'lines',bad,'too long')
