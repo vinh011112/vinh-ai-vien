@@ -54,6 +54,10 @@ def SF(n,t,p):
     elif n=='ring':
         for i in range(8):add(t+i*.11,tone(1175 if i%2 else 988,.12,9,(1,.2)),.15)
     elif n=='zip':add(t,sweep(500,2600,.35,.3)*np.sign(np.sin(TT*70*T(.35))),.1)
+    elif n=='sneeze':add(t,noise(.5,4)*np.linspace(0,1,int(.5*sr))**2,.12);add(t+.5,noise(.35,3,9),.5);add(t+.5,sweep(420,140,.3,3),.35)
+    elif n=='rattle':
+        for i in range(int(p/.11)):add(t+i*.11,noise(.04,6,45),.4);add(t+i*.11,sweep(210,120,.06,3),.2)
+    elif n=='crowd':q=T(p);add(t,env(noise(p,22)*(.6+.4*smooth(p,9,0,1)),.2,.3),.07)
     elif n=='trombone':
         for k,(f,d) in enumerate(((233,.3),(220,.3),(208,.3),(196,.9))):
             q=T(d);ph=TT*np.cumsum(f*(1+.02*np.sin(TT*6*q)*(q>.12)))/sr;add(t+k*.33,sum(np.sin(ph*j)/j for j in range(1,8))*np.minimum(1,q*40)*np.minimum(1,(d-q)*12),.15)

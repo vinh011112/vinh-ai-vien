@@ -1,6 +1,6 @@
 # 감자 대리 – kế hoạch 100 tập
 
-Trạng thái: tập 1 dựng riêng trong `ep001/`; tập 2–10 trong `episodes/`. Các tập còn lại mới có ý tưởng.
+Trạng thái: tập 1 dựng riêng trong `ep001/`; tập 2–15 trong `episodes/`. Các tập còn lại mới có ý tưởng.
 
 1. [x] Thang máy
 2. [x] Gửi nhầm nhóm chat
@@ -12,11 +12,11 @@ Trạng thái: tập 1 dựng riêng trong `ep001/`; tập 2–10 trong `episode
 8. [x] Vẫy tay lại với người không vẫy mình
 9. [x] Gọi sếp là "mẹ"
 10. [x] Ngủ gật trên vai người lạ ở tàu điện
-11. [ ] Lỡ like ảnh cũ 3 năm của người yêu cũ
-12. [ ] Hắt hơi văng cơm vào sếp
-13. [ ] Mồ hôi nách trong buổi phỏng vấn
-14. [ ] Tất thủng khi vào nhà hàng ngồi bệt
-15. [ ] Kéo cánh cửa ghi PUSH
+11. [x] Lỡ like ảnh cũ 3 năm của người yêu cũ
+12. [x] Hắt hơi văng cơm vào sếp
+13. [x] Mồ hôi nách trong buổi phỏng vấn
+14. [x] Tất thủng khi vào nhà hàng ngồi bệt
+15. [x] Kéo cánh cửa ghi PUSH
 16. [ ] Chia sẻ màn hình lộ tab tìm kiếm
 17. [ ] Chuông điện thoại xấu hổ trong đám cưới
 18. [ ] Nấc cụt khi thuyết trình
