@@ -16,7 +16,7 @@ Các bài đều ẩn danh, chưa kiểm chứng. **Chỉ lấy tình huống**,
 | 26 ✔ | Mail cho sếp gõ nhầm 부장님 → 부장놈 | Cuối năm sếp ký thiệp "부장놈이" | [Threads](https://www.threads.com/@living_pangpang/post/Darm5REiZad) |
 | 27 ✔ | Đang ăn mì ly, sếp lẳng lặng ngồi cạnh ăn cùng | Sếp nhịn ăn trưa vì tiền học của con | [Threads](https://www.threads.com/@onpai98/post/DbaQBdhkTeS) |
 | 28 ✔ | Đau bụng trên xe khách đường dài | Bác tài cũng đang nhịn | [DogDrip](https://www.dogdrip.net/327421158) |
-| 31 | Lỡ bấm "đã đọc" tin nhắn của sếp tối thứ Sáu | Sếp chỉ muốn hỏi quán ăn cho sinh nhật vợ | [Threads](https://www.threads.com/@yuna_inaut/post/Da-lZP-DhUH) |
+| 31 ✔ | Lỡ bấm "đã đọc" tin nhắn của sếp tối thứ Sáu | Sếp chỉ muốn hỏi quán ăn cho sinh nhật vợ | [Threads](https://www.threads.com/@yuna_inaut/post/Da-lZP-DhUH) |
 | 32 | Người mới gửi nhầm mail rủ ăn trưa cho 186 người | Cả công ty kéo đến thật, vì ai cũng ăn một mình | [FMKorea](https://www.fmkorea.com/best/10637220021) |
 | 33 | Bốc hết đồ ăn vặt ở phòng trà về nhà | Mang về vì sống một mình, tủ lạnh trống | [Khan](https://www.khan.co.kr/article/202501110600001), [FN](https://www.fnnews.com/news/202401261041048883) |
 | 34 | Mẹ gọi tới công ty xin cho con nghỉ | Sếp nghe máy rồi bị mẹ dặn dò luôn | [Nate Pann](https://pann.nate.com/talk/375086616) |

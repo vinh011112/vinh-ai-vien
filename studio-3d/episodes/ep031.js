@@ -1,0 +1,25 @@
+import{CTA}from'../cta.js';
+const A={at:[0,-.05],sit:1},B={at:[0,-.35]},P=['phoneA'],m={t:0,who:'부장님',ko:'감자야, 지금 바쁘냐?',en:'Potato, you busy right now?'},ch=(msgs,o={})=>[['chat',0,99,{title:'부장님',msgs,...o}]];
+export default{id:'ep031',title:'금요일 밤에 부장님 카톡을 읽어 버렸다',shots:[
+{d:3,set:'home',cam:'cu:A',mood:'panic',props:P,cast:{A:{...A,pose:'tap',face:'scream'}},shake:.03,fx:[['lines']],cap:[[0,3,'부장님 카톡을\n읽어 버렸다!','I opened my boss’s message!',{y:240,size:130}]]},
+{d:3.6,set:'home',cam:'mid:A',mood:'jazz',cast:{A:{...A,pose:'stretch',face:'bliss'}},cap:[[.2,3.6,'금요일 밤 아홉 시\n드디어 내 시간이다','Friday, 9 p.m. Finally, MY time.']]},
+{d:4,set:'home',cam:'cu:A',mood:'none',props:P,cast:{A:{...A,pose:'phone',face:[[0,'bliss'],[.7,'shock']]}},a:[[.6,'ding']],fx:ch([{...m,t:.6}]),cap:[[1.5,4,'안 읽은 척하자','Pretend I never saw it.',{y:1600}]]},
+{d:3.2,set:'home',cam:'cu:A',mood:'sneaky',props:P,cast:{A:{...A,pose:'tap',face:[[0,'sus'],[1.4,'shock']]}},a:[[1.4,'ding']],pop:[[1.4,3.2,'읽음',540,1480,190,-.06,'#ff6b8b']],cap:[[0,1.3,'알림만 지워야지','I’ll just swipe it away…']]},
+{d:3.8,set:'home',cam:'cu:A',mood:'tense',props:P,cast:{A:{...A,pose:'phone',face:'worry'}},a:[[0,'heart',3.8]],cap:[[.2,3.8,'숫자 일이 사라졌다\n내 주말도 사라졌다','The “unread” mark is gone. So is my weekend.']]},
+{d:3.6,set:'home',cam:'cu:A',mood:'none',cast:{A:{...A,pose:'think',face:'talk'}},say:[[.3,3.6,'A','자고 있었다고 할까?','Should I say I was asleep?']]},
+{d:3.2,set:'home',cam:'cu:A',mood:'none',cast:{A:{...A,pose:'slump',face:'dead'}},cap:[[.2,3.2,'자면서 읽었다고?','Asleep… while reading it?']]},
+{d:3.8,set:'home',cam:'cu:A',mood:'none',props:P,cast:{A:{...A,pose:'phone',face:[[0,'worry'],[.9,'shock']]}},a:[[.8,'ding']],fx:ch([m,{t:.8,who:'부장님',ko:'읽었네',en:'I see you read it.'}],{still:1})},
+{d:3.4,set:'home',cam:'mid:A',mood:'panic',cast:{A:{at:[0,-.35],pose:'panic',face:'scream'}},shake:.03,cap:[[.1,3.4,'나도 모르게\n벌떡 일어났다','I stood up. In my own living room.',{jit:4}]]},
+{d:3.4,set:'home',cam:'cu:A',mood:'tense',props:P,cast:{A:{at:[0,-.35],pose:'phone',face:'talkBig'}},say:[[.3,3.4,'A','부장님! 무슨 일이세요?','Sir! What happened?']]},
+{d:3.8,set:'cafe',cam:'cu:B',mood:'sneaky',cast:{B:{...B,pose:'cover',face:[[0,'sus'],[.5,'talk']],look:.3}},say:[[.4,3.8,'B','야… 근처에 맛집 좀 아냐?','Hey… know any good restaurants?']]},
+{d:2.8,set:'home',cam:'cu:A',mood:'none',cast:{A:{at:[0,-.35],face:'stare'}},say:[[.7,2.8,'A','네? 맛집이요?','Sorry… restaurants?']]},
+{d:4,set:'cafe',cam:'cu:B',mood:'sad',cast:{B:{...B,pose:'slump',face:'worry'}},say:[[.4,4,'B','오늘 와이프 생일인데… 까먹었어','It’s my wife’s birthday. And I forgot.']]},
+{d:4,set:'cafe',cam:'mid:B',mood:'sad',cast:{B:{...B,pose:'slump',face:'cry'}},say:[[.4,4,'B','요즘 회사 일만 생각했나 봐','I guess work was all I thought about.']]},
+{d:3.6,set:'home',cam:'cu:A',mood:'sad',cast:{A:{at:[0,-.35],pose:'cheeks',face:'worry'}},cap:[[.3,3.6,'부장님도\n금요일이 없었구나','So he had no Friday night either.']]},
+{d:3.4,set:'home',cam:'cu:A',mood:'party',props:P,cast:{A:{at:[0,-.35],pose:'tap',face:'talkBig'}},a:[[2,'type',1.2]],say:[[.2,3.4,'A','제가 바로 예약할게요!','I’ll book you a table right now!']]},
+{d:4,set:'home',cam:'cu:A',mood:'jazz',props:P,cast:{A:{...A,pose:'phone',face:[[0,'calm'],[1,'love']]}},a:[[.7,'ding']],fx:ch([{t:.7,who:'부장님',ko:'고맙다. 덕분에 살았다',en:'Thanks. You saved my life.'}]),cap:[[1.8,4,'이상하게 뿌듯하다','Weird. I feel… proud.',{y:1600}]]},
+{d:4.2,set:'home',cam:'cu:A',mood:'none',props:P,cast:{A:{...A,pose:'phone',face:[[0,'bliss'],[1.2,'sus'],[2.4,'smug']]}},a:[[1.1,'ding']],cap:[[0,1.1,'일요일','Sunday.'],[1.2,4.2,'또 부장님이다\n이번엔 절대 안 읽는다','Him again. NOT reading it this time.']]},
+{d:3.8,set:'office',cam:'cu:B',mood:'none',cast:{B:{at:[0,-.05],sit:1,pose:'cross',face:'talk'}},say:[[.3,3.8,'B','치킨 쿠폰 왜 안 받았어?','Why didn’t you take the chicken coupon?']]},
+{d:3,set:'office',cam:'cu:B',mood:'none',cast:{B:{at:[0,-.05],sit:1,pose:'think',face:'talk'}},say:[[.3,3,'B','어제까지였는데','It expired yesterday.']]},
+{d:4.2,set:'office',cam:'cu:A',mood:'sad',cast:{A:{at:[0,-.05],sit:1,pose:'stand',face:[[0,'shock'],[1.2,'dead']]}},a:[[1.2,'trombone']],cap:[[1,4.2,'읽을걸\n다음 화에 계속','I should have read it. To be continued…']]},
+...CTA[1]]};
