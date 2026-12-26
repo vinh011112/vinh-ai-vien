@@ -27,9 +27,9 @@ Trạng thái: tập 1 dựng riêng trong `ep001/`; tập 2–25 trong `episode
 23. [x] Nói "chúc ngon miệng" với bồi bàn hỏi lại
 24. [x] Nói xấu người đang đứng sau
 25. [x] Đi nhầm nhà vệ sinh
-26. [ ] Mail cho sếp gõ nhầm 부장님 → 부장놈
-27. [ ] Đang ăn mì ly, sếp lẳng lặng ngồi cạnh ăn cùng
-28. [ ] Đau bụng trên xe khách đường dài
+26. [x] Mail cho sếp gõ nhầm 부장님 → 부장놈
+27. [x] Đang ăn mì ly, sếp lẳng lặng ngồi cạnh ăn cùng
+28. [x] Đau bụng trên xe khách đường dài
 29. [ ] Ghế kêu như xì hơi (sửa lời thoại trước khi render)
 30. [ ] Ợ to khi xem mắt (sửa lời thoại trước khi render)
 31. [ ] Lỡ bấm "đã đọc" tin nhắn của sếp tối thứ Sáu
