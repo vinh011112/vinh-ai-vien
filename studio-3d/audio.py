@@ -32,6 +32,9 @@ def SF(n,t,p):
     p=p or 1
     if n=='fart':add(t,fart(p,92,66),.6);q=T(p);add(t,env(np.sin(TT*48*q)),.2)
     elif n=='toot':add(t,fart(.22,150,195),.4)
+    elif n=='slurp':q=T(.75);add(t,env(noise(.75,4)*(.5+.5*np.sin(TT*np.cumsum(17+16*q)/sr))*(.3+q)*np.sin(np.pi*np.minimum(1,q/.75))**.5,.05,.06),.16);add(t+.05,sweep(420,1150,.6,1),.05)
+    elif n=='burp':
+        q=T(p);f=np.interp(q,[0,p*.1,p*.75,p],[58,84,70,46])*smooth(p,8,.88,1.14)*smooth(p,45,.9,1.1);x=np.exp(-((np.cumsum(f)/sr%1)*6))-.16+.07*rng.standard_normal(len(q));H=rfftfreq(len(x),1/sr);x=irfft(rfft(x)*(1/(1+((H-560)/190)**2)+.7/(1+((H-1050)/260)**2)+.35/(1+((H-160)/90)**2)),len(x));add(t,env(x/abs(x).max(),.03,.12),.62)
     elif n=='rumble':add(t,rumble(p),.65)
     elif n=='ding':add(t,tone(1319,.5,7),.28);add(t+.09,tone(1760,.7,6),.28)
     elif n=='thud':add(t,sweep(130,36,.5,4),.9);add(t,noise(.3,10,14),.45)
