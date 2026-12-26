@@ -11,7 +11,10 @@ def tone(f,d,dec=6,h=(1,.3,.1)):
     t=T(d);return sum(a*np.sin(TT*f*(k+1)*t) for k,a in enumerate(h))*np.exp(-dec*t)*np.minimum(1,t*250)*np.minimum(1,(d-t)*60)
 def sweep(a,b,d,dec=3):
     t=T(d);return np.sin(TT*np.cumsum(a*(b/a)**(t/d))/sr)*np.exp(-dec*t/d)*np.minimum(1,t*200)*np.minimum(1,(d-t)*80)
-def noise(d,k,dec=0): return np.convolve(rng.standard_normal(int(d*sr)),np.ones(k)/k,'same')*k**.5*np.exp(-dec*T(d))
+def soft(x,lo,hi): F=rfftfreq(len(x),1/sr);return irfft(rfft(x)/(1+(F/hi)**4)*(F/lo)**2/(1+(F/lo)**2),len(x))
+def noise(d,k,dec=0): # short hits keep some snap, anything longer is dark and quiet: no hiss
+    x=np.convolve(rng.standard_normal(int(d*sr)),np.ones(k)/k,'same')*k**.5
+    return soft(x,60,4200 if d<=.12 else 900)*(.8 if d<=.12 else .75)*np.exp(-dec*T(d))
 def env(x,a=.02,r=.05):
     n=len(x);t=np.arange(n)/sr;return x*np.minimum(1,t/a)*np.minimum(1,(n/sr-t)/r)
 def smooth(d,rate,lo,hi):
@@ -32,7 +35,7 @@ def SF(n,t,p):
     p=p or 1
     if n=='fart':add(t,fart(p,92,66),.6);q=T(p);add(t,env(np.sin(TT*48*q)),.2)
     elif n=='toot':add(t,fart(.22,150,195),.4)
-    elif n=='slurp':q=T(.75);add(t,env(noise(.75,4)*(.5+.5*np.sin(TT*np.cumsum(17+16*q)/sr))*(.3+q)*np.sin(np.pi*np.minimum(1,q/.75))**.5,.05,.06),.16);add(t+.05,sweep(420,1150,.6,1),.05)
+    elif n=='slurp':q=T(.7);add(t,env(soft(rng.standard_normal(len(q)),500,1500)*(.5+.5*np.sin(TT*np.cumsum(17+16*q)/sr))*(.3+q),.05,.06),.13);add(t+.05,sweep(420,1150,.6,1),.09)
     elif n=='burp':
         q=T(p);f=np.interp(q,[0,p*.1,p*.75,p],[58,84,70,46])*smooth(p,8,.88,1.14)*smooth(p,45,.9,1.1);x=np.exp(-((np.cumsum(f)/sr%1)*6))-.16+.07*rng.standard_normal(len(q));H=rfftfreq(len(x),1/sr);x=irfft(rfft(x)*(1/(1+((H-560)/190)**2)+.7/(1+((H-1050)/260)**2)+.35/(1+((H-160)/90)**2)),len(x));add(t,env(x/abs(x).max(),.03,.12),.62)
     elif n=='rumble':add(t,rumble(p),.65)
@@ -46,23 +49,25 @@ def SF(n,t,p):
     elif n=='type':
         for i in range(int(p*11)):add(t+i/11+rng.uniform(0,.03),noise(.018,2,220),rng.uniform(.14,.28))
     elif n=='shutter':add(t,noise(.03,1,90),.35);add(t+.07,noise(.04,2,70),.3)
-    elif n=='whoosh':swish(t,.35,.2)
-    elif n=='sizzle':q=T(p);add(t,env(noise(p,1)*(.6+.4*smooth(p,14,0,1)),.2,.3),.03)
-    elif n=='flush':q=T(1.8);add(t,noise(1.8,8)*np.sin(np.pi*(q/1.8)**.5),.16)
+    elif n=='whoosh':q=T(.32);add(t,np.sin(TT*np.cumsum(240+900*(q/.32)**2)/sr)*np.sin(np.pi*q/.32)**2,.12);swish(t,.32,.1)
+    elif n=='sizzle':
+        for i in range(int(p*16)):add(t+rng.uniform(0,p-.03),noise(.02,2,160),rng.uniform(.03,.09))
+    elif n=='flush':q=T(1.8);add(t,soft(noise(1.8,8),200,700)*np.sin(np.pi*(q/1.8)**.5),.1);add(t+.1,rumble(1.5),.3);add(t+1.2,sweep(300,90,.5,1),.12)
     elif n=='train':
-        q=T(p);add(t,env(noise(p,40)*(.75+.25*np.sin(TT*1.7*q)),.2,.3),.09)
-        for i in range(int(p/.85)):add(t+i*.85,noise(.05,14,60),.3);add(t+i*.85+.14,noise(.05,14,60),.24)
+        q=T(p);add(t,env(np.sin(TT*52*q)*(.75+.25*np.sin(TT*1.7*q)),.2,.3),.1)
+        for i in range(int(p/.85)):add(t+i*.85,sweep(190,70,.07,3),.22);add(t+i*.85+.14,sweep(170,65,.07,3),.17)
     elif n=='snore':
-        for i in range(int(p/1.7)+1):q=T(.8);add(t+i*1.7,noise(.8,60)*np.sin(np.pi*q/.8)*(.5+.5*np.sign(np.sin(TT*27*q))),.13)
+        for i in range(int(p/1.7)+1):q=T(.8);add(t+i*1.7,(np.exp(-((62*q+4*np.sin(TT*2*q))%1)*5)-.2)*np.sin(np.pi*q/.8),.16)
     elif n=='ring':
         for i in range(8):add(t+i*.11,tone(1175 if i%2 else 988,.12,9,(1,.2)),.15)
     elif n=='zip':add(t,sweep(500,2600,.35,.3)*np.sign(np.sin(TT*70*T(.35))),.1)
     elif n=='sneeze':add(t,noise(.5,4)*np.linspace(0,1,int(.5*sr))**2,.12);add(t+.5,noise(.35,3,9),.5);add(t+.5,sweep(420,140,.3,3),.35)
     elif n=='rattle':
         for i in range(int(p/.11)):add(t+i*.11,noise(.04,6,45),.4);add(t+i*.11,sweep(210,120,.06,3),.2)
-    elif n=='crowd':q=T(p);add(t,env(noise(p,22)*(.6+.4*smooth(p,9,0,1)),.2,.3),.07)
+    elif n=='crowd':
+        for j,f in enumerate((120,150,210,240)):babble(t+.07*j,int((p-.4)/.16),f,.03,.16)
     elif n=='hic':add(t,sweep(330,820,.13,1),.5);add(t+.11,noise(.05,6,50),.3)
-    elif n=='wind':q=T(p);add(t,env(noise(p,34)*(.45+.55*smooth(p,2.5,0,1)),.3,.4),.16)
+    elif n=='wind':q=T(p);w=smooth(p,1.6,0,1);add(t,env(np.sin(TT*np.cumsum(330+260*w)/sr)*(.3+.7*w),.3,.4),.05);add(t,env(soft(noise(p,20),150,420)*w,.3,.4),.07)
     elif n=='trot':
         for i,k in enumerate((0,0,3,5,7,5,3,0,7,7,10,12,10,7,5,3)*3):
             if i*.17>p:break
@@ -101,7 +106,7 @@ def music(m,a,b):
             if i%4==0 or i%8==3:add(t,tone(f(root-24),.4,5,(1,.4,.15)),.24)
             if i%4==2:[add(t,tone(f(root+s),.22,10,(1,.25)),.045) for s in(0,4,7,11)]
             if not rest[i%16]:add(t,tone(f(12+pent[mot[i%16]]%16),.3,7,(1,.15,.2,.05) if m=='jazz' else (1,.5,.33,.2)),.075)
-            add(t,noise(.03,2,90),.03 if i%2==0 else .055)
+            add(t,noise(.03,2,120),.015 if i%2==0 else .03)
             if m=='party' and i%2==0:add(t,sweep(140,45,.15,4),.3)
         elif m=='sneaky':
             if i%2==0:add(t,tone(f([-24,-21,-19,-18][i//2%4]+root),.22,12,(1,.6,.3)),.26)
@@ -109,7 +114,7 @@ def music(m,a,b):
         elif m=='panic':
             add(t,tone(f([12,13,12,10,12,15,12,9][i%8]+root),.12,16,(1,.5,.33)),.12)
             if i%2==0:add(t,sweep(150,48,.14,4),.35)
-            else:add(t,noise(.05,2,50),.13)
+            else:add(t,noise(.04,2,90),.06)
         elif m=='sad':
             if i%2==0:add(t,tone(f([0,3,7,12,10,7,3,7][i//2%8]+root-12),1.1,2.5,(1,.25,.1)),.13)
             if i%8==0:add(t,tone(f(root-24),2,1.4),.17)
@@ -132,7 +137,6 @@ for s in ev:
         if t+a>0 and not VO:add(t+a,sweep(380,880,.09,1.5),.1)
     for a,me in s['msgs']:add(t+a,tone(988 if me else 740,.16,16),.22);add(t+a+.07,tone(1319 if me else 988,.2,14),.2)
     for a in s['shock']:SF('sting',t+a,1)
-L+=noise(D,90)[:N]*.012
 if VO:
     w=wave.open(sys.argv[4]);V=np.frombuffer(w.readframes(w.getnframes()),'<i2')/32768;V=np.pad(V,(0,max(0,N-len(V))))[:N]
     k=int(.12*sr);act=np.convolve((np.convolve(abs(V),np.ones(882)/882,'same')>.012).astype(float),np.ones(k)/k,'same');L=L/max(1,abs(L).max())*(1-.68*np.clip(act*1.5,0,1))*.8+V*1.25

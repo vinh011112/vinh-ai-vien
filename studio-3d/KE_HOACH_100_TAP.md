@@ -104,7 +104,7 @@ Trạng thái: tập 1 dựng riêng trong `ep001/`; tập 2–25 trong `episode
 100. [ ] Đoàn tụ thang máy (tập 100)
 
 ## Cách dựng
-`npm i && bash build.sh && bash render.sh ep002` → `out/ep002.mp4` (cần Playwright + Chromium, ffmpeg, Python numpy).
+`npm i && bash build.sh && bash render.sh ep002 && bash can_tieng.sh out/ep002.mp4` → `out/ep002.mp4` (cần Playwright + Chromium, ffmpeg, Python numpy).
 
 ## Giọng nhân vật
 Giọng tiếng Hàn: Supertonic 3 của Supertone (mô hình theo giấy phép OpenRAIL-M), chạy trên máy, không tốn credit. Phân vai ở `CAST` trong `voice.py`.

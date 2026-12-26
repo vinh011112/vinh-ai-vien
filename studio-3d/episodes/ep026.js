@@ -6,7 +6,7 @@ export default{id:'ep026',title:'부장님을 부장놈이라고 보냈다',shot
 {d:3.2,set:'office',cam:'cu:A',mood:'jazz',cast:{A:{...D,pose:'type',face:'smug'}},a:[[0,'type',3]],say:[[.2,3.2,'A','아싸, 오늘은 칼퇴다','Yes! Out on time today!']]},
 {d:4.2,set:'office',cam:'cu:A',mood:'jazz',cast:{A:{...D,pose:'type',face:'grin'}},a:[[0,'type',2.2],[2.8,'whoosh']],fx:[W([[.4,'제목: 보고서 수정본','Subject: revised report'],[1.4,'부장놈, 확인 부탁드립니다','“Dear jerk, please check this.”']])],cap:[[2.8,4.2,'전송!','SENT!']]},
 {d:3.4,set:'office',cam:'cu:C',mood:'none',cast:{C:{at:[0,-.2],pose:'think',face:'worry'}},say:[[.3,3.4,'C','대리님… 부장놈이 누구예요?','Um… who is “jerk”?']]},
-{d:3.6,set:'office',cam:'cu:A',mood:'none',cast:{A:{...D,pose:'table',face:[[0,'grin'],[1.3,'shock']]}},a:[[1.3,'scratch']],say:[[.3,3.6,'A','누구긴요, 부장… 놈?','What do you mean, it’s the boss… JERK?']]},
+{d:3.6,set:'office',cam:'cu:A',mood:'none',cast:{A:{...D,pose:'table',face:[[0,'grin'],[1.3,'shock']]}},a:[[1.3,'scratch']],say:[[.3,3.6,'A','당연히 부장님이죠. 부장… 놈?','The boss, of course. The… JERK?']]},
 {d:3.4,set:'office',cam:'cu:A',mood:'panic',cast:{A:{...D,pose:'type',face:'scream'}},a:[[0,'type',3.2]],shake:.03,cap:[[.1,3.4,'발송 취소! 발송 취소!','UNSEND! UNSEND!',{jit:6,col:'#ff6b57'}]]},
 {d:3.4,set:'office',cam:'cu:A',mood:'none',cast:{A:{...D,pose:'cheeks',face:'dead'}},a:[[.5,'ding']],fx:[W([[.5,'읽음  오후 6:01','Read at 6:01 PM']])],cap:[[1,3.4,'벌써 읽었다','He already read it.']]},
 {d:3.8,set:'office',cam:'two:A,B',mood:'tense',cast:{A:{...A,pose:'stand',face:'hold'},B:{...B,rise:[.5,1.2],face:'stare',look:'A'}},a:[[0,'heart',3.8]],say:[[1.6,3.8,'B','어이, 대리놈','Hey. Assistant JERK.']]},

@@ -1,5 +1,6 @@
 import sys
 import numpy as np, wave
+from numpy.fft import rfft,irfft,rfftfreq
 sr=44100;D=60;N=sr*D;L=np.zeros(N);rng=np.random.default_rng(8);TT=2*np.pi
 def add(t,x,g=1):
     i=int(t*sr);x=x[:max(0,N-i)];L[i:i+len(x)]+=x*g
@@ -8,8 +9,10 @@ def tone(f,d,dec=6,h=(1,.3,.1)):
     t=T(d);return sum(a*np.sin(TT*f*(k+1)*t) for k,a in enumerate(h))*np.exp(-dec*t)*np.minimum(1,t*250)*np.minimum(1,(d-t)*60)
 def sweep(a,b,d,dec=3):
     t=T(d);f=a*(b/a)**(t/d);return np.sin(TT*np.cumsum(f)/sr)*np.exp(-dec*t/d)*np.minimum(1,t*200)*np.minimum(1,(d-t)*80)
-def noise(d,k,dec=0):
-    x=np.convolve(rng.standard_normal(int(d*sr)),np.ones(k)/k,'same')*k**.5;return x*np.exp(-dec*T(d))
+def soft(x,lo,hi): F=rfftfreq(len(x),1/sr);return irfft(rfft(x)/(1+(F/hi)**4)*(F/lo)**2/(1+(F/lo)**2),len(x))
+def noise(d,k,dec=0): # short hits keep some snap, anything longer is dark and quiet: no hiss
+    x=np.convolve(rng.standard_normal(int(d*sr)),np.ones(k)/k,'same')*k**.5
+    return soft(x,60,4200 if d<=.12 else 900)*(.8 if d<=.12 else .75)*np.exp(-dec*T(d))
 def env(x,a=.02,r=.05):
     n=len(x);t=np.arange(n)/sr;return x*np.minimum(1,t/a)*np.minimum(1,(n/sr-t)/r)
 def smooth(d,rate,lo,hi):
@@ -32,7 +35,7 @@ def swish(t,d=.2,g=.12):
     q=T(d);add(t,noise(d,5)*np.sin(np.pi*q/d),g)
 def thud(t,g=.8): add(t,sweep(130,36,.5,4),g);add(t,noise(.3,10,14),g*.5)
 def pop(t,g=.2): add(t,sweep(380,900,.09,1.5),g)
-hum=noise(60,90);hum=hum*.035;L+=hum*(np.arange(N)<44.2*sr)*(np.arange(N)>0)
+
 # original elevator bossa (Fmaj7 Dm7 Gm7 C7), 116 bpm
 B=60/116;ch=[(174.6,[349,440,523,659]),(146.8,[349,440,523,587]),(196,[349,392,466,587]),(130.8,[330,392,466,523])]
 mel=[(0,880),(1.5,784),(2,698),(3,784),(4,698),(5.5,587),(6,698),(8,784),(9.5,932),(10,880),(11,784),(12,659),(13,784),(14,1047)]
@@ -49,7 +52,7 @@ def muzak(a,b,g=1,det=1):
                     for f in nt:add(t,tone(f*det,.3,8,(1,.25)),.035*g)
             for h in range(8):
                 t=t0+(c*4+h*.5)*B
-                if t<b:add(t,noise(.03,2,90),.035*g)
+                if t<b:add(t,noise(.03,2,120),.018*g)
         for bt,f in mel:
             t=t0+bt*B
             if t<b:add(t,tone(f*det,.6,4.5,(1,.12,.2,.05)),.085*g)
@@ -88,7 +91,7 @@ for i in range(6):add(35.6+i*.45,sweep(85,48,.16,3),.45)
 swish(37.7,.35,.12);swish(38.0,.2,.16);babble(38.3,3,190,.3,.16)
 add(39.55,sweep(300,1400,.2,1),.26);add(39.8,tone(92,.9,3,(1,.8,.6,.4)),.38)
 babble(41.3,24,205,.5,.115)
-for i in range(11):add(41.25+i*.26,sweep(150,48,.14,4),.4);add(41.38+i*.26,noise(.05,2,50),.13)
+for i in range(11):add(41.25+i*.26,sweep(150,48,.14,4),.4);add(41.38+i*.26,noise(.04,2,90),.06)
 thud(44.2,1.1);thud(44.5,.5)
 q=T(1.4);add(44.25,(np.sin(TT*np.cumsum(420-180*q)/sr)*np.sin(TT*31*q))*np.exp(-1.6*q),.16)
 for t in(44.4,44.62,44.9,45.2,45.5):add(t,noise(.05,1,60),.16)
