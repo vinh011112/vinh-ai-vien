@@ -30,8 +30,8 @@ Trạng thái: tập 1 dựng riêng trong `ep001/`; tập 2–25 trong `episode
 26. [x] Mail cho sếp gõ nhầm 부장님 → 부장놈
 27. [x] Đang ăn mì ly, sếp lẳng lặng ngồi cạnh ăn cùng
 28. [x] Đau bụng trên xe khách đường dài
-29. [ ] Ghế kêu như xì hơi (sửa lời thoại trước khi render)
-30. [ ] Ợ to khi xem mắt (sửa lời thoại trước khi render)
+29. [x] Ghế kêu như xì hơi
+30. [x] Ợ to khi xem mắt
 31. [ ] Lỡ bấm "đã đọc" tin nhắn của sếp tối thứ Sáu
 32. [ ] Người mới gửi nhầm mail rủ ăn trưa cho 186 người
 33. [ ] Bốc hết đồ ăn vặt ở phòng trà về nhà

@@ -336,5 +336,31 @@
   "revision": null,
   "youtubeId": null,
   "state": "uploaded"
+ },
+ {
+  "ep": 29,
+  "file": "out/ep029.mp4",
+  "publishAt": "2027-01-04T19:00:00+09:00",
+  "title": "의자가 방귀 소리를 냈는데 아무도 안 믿는다 | 감자 대리 29화",
+  "description": "분명히 의자였다. 그래서 진짜로 비교해 주기로 했다.\n#감자대리 #직장인공감 #방귀",
+  "tags": [],
+  "uploadId": "852ba3f2-2dbf-41a6-bd1a-fd27d19da36e",
+  "postId": null,
+  "revision": null,
+  "youtubeId": null,
+  "state": "uploaded"
+ },
+ {
+  "ep": 30,
+  "file": "out/ep030.mp4",
+  "publishAt": "2027-01-05T11:00:00+09:00",
+  "title": "소개팅에서 트림이 나왔다 | 감자 대리 30화",
+  "description": "떨려서 콜라를 세 잔 마셨다. 입을 열면 끝이다.\n#감자대리 #직장인공감 #소개팅",
+  "tags": [],
+  "uploadId": "dbd06618-adae-48a5-9549-0dbf6f643a65",
+  "postId": null,
+  "revision": null,
+  "youtubeId": null,
+  "state": "uploaded"
  }
 ]
