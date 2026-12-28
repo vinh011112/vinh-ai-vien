@@ -14,6 +14,7 @@ Mỗi lần chạy: làm 3 tập mới → cho vào lịch → giao file → bá
    - Nhân vật: A, B, C, X (giám đốc tóc bạc). Hai người đứng sát nhau phải xem ảnh tĩnh, đầu không được lún vào nhau.
 3. `bash build.sh`; `bash tts.sh ep031`, rồi ảnh tĩnh chia 4 luồng: `for k in 0 1 2 3;do node shot.js sheet ep031 $k 4 & done;wait` → `build/ep031/s/`.
 4. `bash render.sh ep031` → `out/ep031.mp4`.
+   Gài âm: viết `episodes/ep031.am.json` (mẫu `ep038.am.json`), chạy `python3 ghep_am.py ep031` ngay sau render, trước `can_tieng.sh`. Âm lấy trong `sfx/` (nguồn: `sfx/NGUON.md`, kho do người dùng chọn, CC0). 50–70 âm một tập: mỗi cú giật máy, tin nhắn, câu lật đều có tiếng; nhạc tắt hẳn ngay trước câu gây cười. Âm mạnh đặt trước hoặc sau câu nói, không đè lên chữ đầu.
 5. `bash can_tieng.sh out/ep031.mp4` (đưa về −14 LUFS), rồi `bash kenh/cong_cu/kiem_tra.sh out/ep031.mp4`: không khung đen, khoảng −15 đến −13 LUFS, đỉnh dưới 0 dB, nghe máy trung bình từ 0.85. Câu nào dưới 0.75 thì đổi cách nói hoặc `patch.py` + `redraw.sh`. Tập không đạt thì không cho vào lịch.
    Không dùng nhiễu trắng làm nền hay hiệu ứng dài: người dùng đã phàn nàn tiếng "ồn ào ào". Âm mới phải là tiếng có cao độ hoặc nhiễu đã lọc trầm (`soft()` trong `audio.py`).
 6. Giao file theo mục "Giao video mới" trong `bot/README.md`.
