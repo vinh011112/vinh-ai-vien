@@ -182,19 +182,6 @@
   "state": "lam lai"
  },
  {
-  "ep": 20,
-  "file": "out/h020.mp4",
-  "publishAt": null,
-  "title": "부장님 가발이 바람에 날아가서 내 머리에 착륙했다 | 감자 대리 20화",
-  "description": "부장님 머리가 하룻밤 만에 자랐다. 모두가 알지만 아무도 말하지 않는다.\n#감자대리 #직장인공감 #가발",
-  "tags": [],
-  "uploadId": "dafdbf52-c97a-4dbb-ab68-35a1dfbb643f",
-  "postId": null,
-  "revision": null,
-  "youtubeId": null,
-  "state": "lam lai"
- },
- {
   "ep": 22,
   "file": "out/h022.mp4",
   "publishAt": null,
@@ -295,19 +282,6 @@
   "uploadId": "a2b7ccf7-27f3-43d7-b785-99573116c7d9",
   "postId": null,
   "revision": null,
-  "youtubeId": null,
-  "state": "lam lai"
- },
- {
-  "ep": 1,
-  "file": "out/h001.mp4",
-  "publishAt": null,
-  "title": "엘리베이터에서 참다가 뀌었는데 부장님이 탔다 | 감자 대리 1화",
-  "description": "아무도 없는 줄 알았던 퇴근길 엘리베이터. 그런데 문이 열리고… 심지어 멈췄다.\n#감자대리 #직장인공감 #방귀",
-  "tags": [],
-  "uploadId": "8508f737-1bcd-43ad-b978-63b00567d283",
-  "postId": "17d78e03-5144-41f7-b906-7e2c05db4af5",
-  "revision": "fe23ec8e",
   "youtubeId": null,
   "state": "lam lai"
  },

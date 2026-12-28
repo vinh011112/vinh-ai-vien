@@ -1,10 +1,10 @@
-const S={at:[0,-.35]},P=(a,b)=>({A:{at:[.15,.0],...a},B:{at:[-.75,-1.0],...b}});
+const S={at:[0,-.35]},P=(a,b)=>({A:{at:[.15,.0],...a},B:{at:[-.62,-1.0],...b}});
 export default{id:'m024',fast:1,title:'부장님 뒷담화하는데 뒤에 있었다',shots:[
 {set:'pantry',cam:'mid:A',zoom:[['L0+.8',1.15]],cast:P({face:'grin',pose:'laugh'},{face:'stare'}),l:[['A','부장님 노래?\n염소예요, 염소!','The boss’s singing? He’s a GOAT! Like, an actual goat!',{st:'high'}]]},
 {set:'pantry',cam:'cu:B',zoom:[[.2,1.25]],cast:{B:{...S,face:'stare'}},l:[['B','…음메에에','…Meeeeeh.',{w:.3,st:'low+drag'}]],post:.25},
 {set:'pantry',cam:'mid:C',cast:{C:{...S,face:'calm',pose:'give'}},cap:[[0,1.5,'1분 전','1 minute earlier',{y:300,size:130,v:0}]],l:[['C','어제 회식 어땠어요?','How was the team dinner?',{w:.3}]]},
 {set:'pantry',cam:'cu:A',cast:{A:{...S,face:'cry',pose:'cheeks'}},l:[['A','귀에서 피 났어요','My EARS were bleeding.',{st:'cry'}]]},
-{d:1.4,set:'pantry',cam:'mid:A',zoom:[[.6,1.2]],cast:P({face:'grin'},{at:[-.75,-1.0],face:'stare'})},
+{d:1.4,set:'pantry',cam:'mid:A',zoom:[[.6,1.2]],cast:P({face:'grin'},{face:'stare'})},
 {set:'pantry',cam:'cu:C',zoom:[[0,1.15]],cast:{C:{...S,face:'shock'}},l:[['C','대리님, 뒤…','Um… behind you…',{st:'whisper+panic'}]]},
 {set:'pantry',cam:'cu:A',cast:{A:{...S,face:'smug',pose:'cross'}},l:[['A','뒤풀이요?\n더 지옥이죠!','The AFTER-party? Even worse!']]},
 {set:'pantry',cam:'cu:C',shake:.02,cast:{C:{...S,face:'worry',pose:'panic'}},l:[['C','아니, 뒤요! 뒤!','No! BEHIND! BEHIND!',{st:'panic'}]]},
@@ -20,7 +20,7 @@ export default{id:'m024',fast:1,title:'부장님 뒷담화하는데 뒤에 있�
 {set:'pantry',cam:'cu:B',cast:{B:{...S,face:'cry'}},l:[['B','내 노래가…\n그 정도야?','Is my singing… that bad?',{w:.15,st:'cry'}]]},
 {set:'pantry',cam:'cu:A',cast:{A:{...S,face:'grin',pose:'point'}},l:[['A','아뇨! 가수인 줄!','No! I thought you were a pro!',{st:'high'}]]},
 {set:'pantry',cam:'cu:B',zoom:[[.1,1.2]],cast:{B:{...S,face:'love'}},l:[['B','그래? 한 곡 할까?','Really? Shall I sing one?',{w:.2,st:'high'}]]},
-{set:'pantry',cam:'mid:A',shake:.05,fx:[['lines',0,99]],cast:{A:{at:[.55,-.2],face:'scream',pose:'panic'},C:{at:[-.6,-.2],face:'scream',pose:'panic'}},l:[['A','안 돼!!','NOOO!!',{st:'shout'}]]},
+{set:'pantry',cam:'two:A,C',shake:.05,fx:[['lines',0,99]],cast:{A:{at:[.62,-.5],face:'scream',pose:'cheeks'},C:{at:[-.62,-.5],face:'scream',pose:'panic'}},l:[['A','안 돼!!','NOOO!!',{st:'shout'}]]},
 {set:'karaoke',cam:'mid:B',shake:.03,zoom:[['L0+.5',1.2]],cast:{B:{...S,face:'sing',pose:'sing'}},l:[['B','음메에에에에~!','MEEEEEEEH~!',{st:'shout+drag+high'}]]},
 {set:'karaoke',cam:'cu:C',cast:{C:{...S,face:'dead'}},l:[['C','귀에서 피 나요','My ears are bleeding.',{st:'flat'}]]},
 {set:'karaoke',cam:'mid:X',zoom:[[0,1.15]],cast:{X:{...S,face:'angry',pose:'point'}},l:[['X','누가 여기\n염소 데려왔어?!','WHO BROUGHT A GOAT IN HERE?!',{st:'shout'}]]},

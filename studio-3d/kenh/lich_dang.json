@@ -67,7 +67,7 @@
  {
   "ep": 38,
   "file": "out/ep038.mp4",
-  "publishAt": "2026-12-29T19:00:00+09:00",
+  "publishAt": "2026-12-29T11:00:00+09:00",
   "title": "화장실도 보고하라길래 진짜로 보고했다 | 감자 대리 38화",
   "description": "“현재 진행률 40%”… 사장님이 이걸 보고 말았다.\n#감자대리 #직장인공감 #회사생활",
   "tags": [],
@@ -76,5 +76,25 @@
   "revision": null,
   "youtubeId": null,
   "state": "ready"
+ },
+ {
+  "ep": "1m",
+  "title": "엘리베이터에서 뀌었는데 사장님이 탔다 | 감자 대리 1화",
+  "description": "가스 누출이라고 신고까지 들어갔다. 가스는 맞는데…\n#감자대리 #직장인공감 #방귀",
+  "file": "out/m001.mp4",
+  "tags": [],
+  "youtubeId": null,
+  "state": "ready",
+  "publishAt": "2026-12-29T15:00:00+09:00"
+ },
+ {
+  "ep": "20m",
+  "title": "부장님 가발이 날아와서 내 머리에 착륙했다 | 감자 대리 20화",
+  "description": "사장님이 내 머리를 칭찬했다. 부장님 머리인데.\n#감자대리 #직장인공감 #가발",
+  "file": "out/m020.mp4",
+  "tags": [],
+  "youtubeId": null,
+  "state": "ready",
+  "publishAt": "2026-12-29T19:00:00+09:00"
  }
 ]
