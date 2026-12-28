@@ -89,11 +89,22 @@ def dang(tr, x):
     tr.wait_for_timeout(2500)
     ghi(x['ep'], trang_thai='da hen', gio=x['publishAt'], youtube=ma)
     print(f"  da hen {d:%d/%m %H:%M} gio Han  https://youtu.be/{ma}", flush=True)
+def dong_edge_cu():
+    """close a leftover Edge that still holds the bot's own profile; the user's normal Edge is not touched"""
+    if os.name != 'nt': return
+    lenh = '''$h=$env:HOSO_BOT
+function T{@(Get-CimInstance Win32_Process -Filter "Name='msedge.exe'"|?{$_.CommandLine -and $_.CommandLine.Contains($h) -and -not $_.CommandLine.Contains('--type=')})}
+$p=T; if($p.Count){'Dong Edge cu cua bot...'; $p|%{taskkill /PID $_.ProcessId 2>&1|Out-Null}
+for($i=0;$i -lt 8 -and (T).Count;$i++){Start-Sleep 1}
+T|%{Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue}; Start-Sleep 2}'''
+    try: subprocess.run(['powershell', '-NoProfile', '-Command', lenh], env={**os.environ, 'HOSO_BOT': str(HOSO)}, timeout=60)
+    except Exception as e: print('Khong tu dong duoc Edge cu:', e)
 def dang_nhap():
     e = next((p for p in (os.path.expandvars(v+r'\Microsoft\Edge\Application\msedge.exe') for v in ('%ProgramFiles(x86)%', '%ProgramFiles%', '%LocalAppData%')) if os.path.exists(p)), None)
     if not e: raise SystemExit('Khong tim thay Microsoft Edge.')
     print('Dang nhap YouTube trong cua so vua mo, chon kenh Camcha Daily, roi DONG cua so do lai.')
-    subprocess.run([e, f'--user-data-dir={HOSO}', '--no-first-run', f"{GOC}/channel/{C['kenh']}"])
+    dong_edge_cu()
+    subprocess.run([e, f'--user-data-dir={HOSO}', '--no-first-run', '--disable-background-mode', f"{GOC}/channel/{C['kenh']}"])
 def main():
     if '--dang-nhap' in sys.argv: return dang_nhap()
     n = nhat_ky(); do = [k for k, v in n.items() if v.get('trang_thai') == 'dang do']
@@ -114,7 +125,11 @@ def main():
         k = dict(headless=bool(os.environ.get('AN')), timezone_id='Asia/Seoul', viewport={'width': 1360, 'height': 900})
         if os.environ.get('TRINH_DUYET_EXE'): k['executable_path'] = os.environ['TRINH_DUYET_EXE']
         elif C['trinh_duyet']: k['channel'] = C['trinh_duyet']
-        t = p.chromium.launch_persistent_context(str(HOSO), **k); tr = t.pages[0] if t.pages else t.new_page()
+        dong_edge_cu()
+        try: t = p.chromium.launch_persistent_context(str(HOSO), **k)
+        except Exception as e:
+            print('KHONG MO DUOC EDGE. Dong het cua so Edge roi chay lai. Neu van loi, khoi dong lai may.\n' + str(e)[:300]); sys.exit(1)
+        tr = t.pages[0] if t.pages else t.new_page()
         tr.on('dialog', lambda h: h.accept())
         for i, x in enumerate(ds):
             print(f"[{i+1}/{len(ds)}] tap {x['ep']}: {x['title']}", flush=True)

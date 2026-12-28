@@ -7,6 +7,7 @@
 4. `2_dang_thu_1_video.bat`: đăng thử một tập, mở YouTube Studio xem đúng ngày giờ chưa.
 5. `3_chay_het.bat`: tải video về rồi hẹn lịch tối đa 10 tập (`moi_lan` trong `config.json`).
 6. `4_tu_chay_moi_ngay.bat`: tự chạy lúc 20:00 giờ máy khi máy bật và đã đăng nhập Windows.
+7. `6_cap_nhat_bot.bat`: lấy bản sửa mới nhất của bot, giữ nguyên đăng nhập và sổ đã đăng.
 
 Bot dừng ở lỗi đầu tiên và lưu ảnh màn hình vào `anh_loi`. Tập bị dừng giữa chừng: xóa bản nháp trong YouTube Studio rồi chạy `5_lam_lai_tap_loi.bat`. Không xóa `da_dang.json`: đó là sổ ghi các tập đã đăng, mất nó thì bot có thể đăng trùng.
 
