@@ -40,10 +40,42 @@ def gen(text,who,speed):
         y=gen0(text,who,speed*(1,.92,1,.85,.92)[k]);best=max(best,(clear(y,text),y),key=lambda b:b[0])
     if best[0]<.7:print('  unclear %.2f'%best[0],who,text)
     return best[1]
-L=json.load(open(sys.argv[1]));T=max(l['end'] for l in L)+3;out=np.zeros(int(T*sr));cur=0;lip={k:[0]*int(T*24) for k in'ABC'};bad=0
+# ---- acting: funny character voices. st = 'shout' 'whisper' 'cry' 'panic' 'drag' 'flat' 'low' 'high', several joined with +
+FUN={'A':(5,1.24,1.17),'B':(9,.84,1.10),'C':(2,1.08,1.05),'X':(6,.92,1.0)}
+def warp(x,rate):
+    pos=np.cumsum(rate);pos=pos[pos<len(x)-1];return np.interp(pos,np.arange(len(x)),x)
+def act(x,who,st):
+    n=len(x);u=np.arange(n)/n;ti=np.arange(n)/sr;r=np.ones(n)
+    r*=1+{'A':.05,'B':.035,'C':0,'X':.05}.get(who,.02)*np.sin(2*np.pi*(1.7*ti+.1))        # livelier melody
+    if 'flat' not in st:r*=1+.07*np.clip((u-.72)/.28,0,1)*(1 if who!='B' else -1)
+    if 'panic' in st:r*=1.06+.16*u
+    if 'cry' in st:r*=1+.055*np.sin(2*np.pi*7.5*ti)
+    if 'drag' in st:r*=1-.42*np.clip((u-.62)/.38,0,1)
+    if 'high' in st:r*=1.14
+    if 'low' in st:r*=.86
+    if 'shout' in st:r*=1.05+.05*np.sin(np.pi*u)
+    y=warp(x,r)
+    if who=='B':y=y*(1+.22*np.sin(2*np.pi*52*np.arange(len(y))/sr))                       # gravel
+    if 'shout' in st:y=np.tanh(y*3.2)*.42
+    if 'whisper' in st:
+        from numpy.random import default_rng
+        e=np.convolve(abs(y),np.ones(500)/500,'same');nz=np.diff(default_rng(1).normal(size=len(y)+1))*.5
+        y=y*.32+np.convolve(nz,[.25,.5,.25],'same')*e*.35
+    return y
+import hashlib,pathlib
+CD=pathlib.Path('build/voice_cache');CD.mkdir(parents=True,exist_ok=True)
+def take(l):
+    st=l.get('st') or '';k=CD/(hashlib.md5(repr((l['text'],l['who'],st,FUN.get(l['who']))).encode()).hexdigest()+'.npy')
+    if k.exists():return np.load(k)
+    old=CAST[l['who']];CAST[l['who']]=FUN.get(l['who'],old);x=act(gen(l['text'],l['who'],1),l['who'],st);CAST[l['who']]=old
+    i=np.where(abs(x)>.012)[0];x=x[max(0,i[0]-200):i[-1]+900].astype('float32');np.save(k,x);return x
+if '--do' in sys.argv:                                                                       # measure: length of every line -> dur.json
+    json.dump({l['key']:round(len(take(l))/sr,3) for l in json.load(open(sys.argv[1])) if l.get('key')},open(sys.argv[2],'w'));sys.exit()
+L=json.load(open(sys.argv[1]));T=max(l['end'] for l in L)+3;out=np.zeros(int(T*sr));cur=0;lip={k:[0]*int(T*24) for k in'ABCX'};bad=0
 for l in L:
-    t=max(l['t']+.05,cur+.06);room=l['end']+.12-t;x=gen(l['text'],l['who'],1)
-    if len(x)/sr>room:x=gen(l['text'],l['who'],min(1.35,len(x)/sr/max(.3,room)*1.04))
+    t=max(l['t']+.05,cur+.06);room=l['end']+.12-t;x=take(l) if l.get('key') else gen(l['text'],l['who'],1)
+    if l.get('key'):t=max(l['t'],cur)
+    elif len(x)/sr>room:x=gen(l['text'],l['who'],min(1.35,len(x)/sr/max(.3,room)*1.04))
     d=len(x)/sr
     if d>room+.12:bad+=1;print('  LONG %.2fs over'%(d-room),l['who'],l['text'],'@%.1f'%l['t'])
     if '!!' in l['text']:x=np.tanh(x*1.7)*.8

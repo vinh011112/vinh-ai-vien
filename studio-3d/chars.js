@@ -1,14 +1,25 @@
 import * as THREE from 'three';
 const PI=Math.PI;
 const pm=(c,r=.5,o={})=>new THREE.MeshPhysicalMaterial({color:c,roughness:r,...o});
+// procedural surface detail: cloth weave with soft folds, skin pores, hair strands
+const cvs=(w,h,f,rx,ry,srgb)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=8;if(srgb)t.colorSpace=THREE.SRGBColorSpace;return t};
+const rn=(i=>()=>{i=(i*16807)%2147483647;return i/2147483647})(77);
+const blobs=(x,w,h,n,r0,r1,c,a)=>{for(let i=0;i<n;i++){const r=r0+rn()*(r1-r0),X=rn()*w,Y=rn()*h;for(const dx of[-w,0,w]){const q=x.createRadialGradient(X+dx,Y,0,X+dx,Y,r);q.addColorStop(0,`rgba(${c},${a*rn()})`);q.addColorStop(1,`rgba(${c},0)`);x.fillStyle=q;x.fillRect(X+dx-r,Y-r,2*r,2*r)}}};
+const WEAVE=cvs(256,256,(x,w,h)=>{x.fillStyle='#888';x.fillRect(0,0,w,h);for(let j=0;j<h;j+=4)for(let i=0;i<w;i+=4){x.fillStyle=(i/4+j/4)%2?'#a6a6a6':'#6c6c6c';x.fillRect(i,j,3,3)}},9,6);
+const TWEED=cvs(256,256,(x,w,h)=>{x.fillStyle='#fff';x.fillRect(0,0,w,h);for(let i=0;i<9000;i++){const k=150+rn()*105|0;x.fillStyle=`rgb(${k},${k},${k+6})`;x.fillRect(rn()*w,rn()*h,2,3)}for(let i=0;i<w;i+=32){x.fillStyle='rgba(225,230,250,.5)';x.fillRect(i,0,2,h)}},3,3,1);
+const STRIPE=cvs(256,256,(x,w,h)=>{x.fillStyle='#fff';x.fillRect(0,0,w,h);for(let i=0;i<w;i+=16){x.fillStyle='rgba(120,150,205,.38)';x.fillRect(i,0,3,h)}},3,1,1);
+const PORE=cvs(512,512,(x,w,h)=>{x.fillStyle='#888';x.fillRect(0,0,w,h);for(let i=0;i<5200;i++){x.fillStyle=rn()<.5?'rgba(60,60,60,.30)':'rgba(205,205,205,.30)';x.beginPath();x.arc(rn()*w,rn()*h,.8+rn()*1.9,0,7);x.fill()}},3,2);
+const TONE=cvs(512,512,(x,w,h)=>{x.fillStyle='#fff';x.fillRect(0,0,w,h);blobs(x,w,h,46,30,95,'214,92,60',.28);blobs(x,w,h,30,30,80,'255,236,190',.32);for(let i=0;i<120;i++){x.fillStyle='rgba(150,78,42,.20)';x.beginPath();x.arc(rn()*w,rn()*h,1+rn()*1.6,0,7);x.fill()}},1,1,1);
+const STRAND=cvs(1024,64,(x,w,h)=>{x.fillStyle='#777';x.fillRect(0,0,w,h);for(let i=0;i<900;i++){const k=rn()*255|0;x.fillStyle=`rgba(${k},${k},${k},.55)`;x.fillRect(rn()*w,0,1+rn()*2.5,h)}},3,1);
+const skinM=c=>pm(c,.5,{map:TONE,bumpMap:PORE,bumpScale:.5,sheen:.55,sheenColor:new THREE.Color('#ff7a4a'),sheenRoughness:.45,clearcoat:.12,clearcoatRoughness:.55});
 const sg=(v,p)=>Math.sign(v)*Math.abs(v)**p;
 const cr=(a,b,c,d,t)=>.5*(2*b+(c-a)*t+(2*a-5*b+4*c-d)*t*t+(3*b-a-3*c+d)*t*t*t);
 function sample(S,f){const i=Math.min(S.length-2,Math.floor(f)),t=f-i,g=k=>S[Math.max(0,Math.min(S.length-1,k))];return S[0].map((_,j)=>cr(g(i-1)[j],g(i)[j],g(i+1)[j],g(i+2)[j],t))}
 // rings: [y,w,d,n,xoff,zoff]
-function surf(rings,U,closed=true,u0=0,u1=2*PI,yf){const P=[],I=[],V=rings.length;
- rings.forEach(([y,w,d,n,ox=0,oz=0],k)=>{for(let i=0;i<=U;i++){const a=u0+(u1-u0)*i/U;P.push(ox+w*sg(Math.sin(a),2/n),yf?yf(a,y,k):y,oz+d*sg(Math.cos(a),2/n))}});
+function surf(rings,U,closed=true,u0=0,u1=2*PI,yf){const P=[],I=[],UV=[],V=rings.length;
+ rings.forEach(([y,w,d,n,ox=0,oz=0],k)=>{for(let i=0;i<=U;i++){const a=u0+(u1-u0)*i/U;P.push(ox+w*sg(Math.sin(a),2/n),yf?yf(a,y,k):y,oz+d*sg(Math.cos(a),2/n));UV.push(i/U,k/(V-1))}});
  for(let k=0;k<V-1;k++)for(let i=0;i<U;i++){const a=k*(U+1)+i,b=a+1,c=a+U+1,d=c+1;I.push(a,b,c,b,d,c)}
- const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setIndex(I);g.computeVertexNormals();
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(UV,2));g.setIndex(I);g.computeVertexNormals();
  if(closed){const N=g.attributes.normal;for(let k=0;k<V;k++){const a=k*(U+1),b=a+U,v=new THREE.Vector3().fromBufferAttribute(N,a).add(new THREE.Vector3().fromBufferAttribute(N,b)).normalize();N.setXYZ(a,v.x,v.y,v.z);N.setXYZ(b,v.x,v.y,v.z)}}
  return g}
 function loft(S,V=22,U=44){S=S.map(s=>[s[0],s[1],s[2],s[3]??2.6,s[4]??0,s[5]??0]);const R=[];const a=S[0],b=S.at(-1),cap=(s,k)=>[s[0],s[1]*k,s[2]*k,s[3],s[4],s[5]];
@@ -19,11 +30,12 @@ function hz(x,y){let lo=0,hi=HS.length-1;for(let i=0;i<30;i++){const m=(lo+hi)/2
 export const OPT={
  khoai:{name:'Khoai',hair:'bowl',top:'#f1efe9',topTrim:'#d8d5cd',pants:'#23252a',shoe:'#7a4526',sole:'#4b2917',tie:'#b3262c',lan:1,arm:'short',eyes:[.115,.092],zits:1,tooth:1,uni:1,brow:1,nose:1,ears:1,belly:0},
  boss:{name:'Boss',hair:'bald',top:'#4a4b4e',topTrim:'#38393c',pants:'#424346',shoe:'#151517',sole:'#0a0a0b',tie:'#1f2d5c',suit:1,arm:'long',cuff:'#f1efe9',eyes:[.098,.098],brow:1.25,nose:1.08,noseC:'#d8604a',ears:.95,belly:1,mous:1,bags:1},
+ ceo:{name:'Ceo',hair:'bowl',hairC:'#c9c6c0',top:'#2c3a63',topTrim:'#223054',pants:'#27345a',shoe:'#5a2f1a',sole:'#2b160c',tie:'#c79a2c',suit:1,sc:'#3b4d86',sc2:'#2b3a6a',arm:'long',cuff:'#f7f3e8',eyes:[.085,.1],brow:1.5,nose:1.2,noseC:'#dd8a62',ears:1.05,belly:1,mous:1,bags:1},
  mina:{name:'Mina',hair:'bob',top:'#eab3bf',topTrim:'#d596a5',pants:'#2b3a6b',shoe:'#f2f1ee',sole:'#d9d7d2',lan:1,arm:'long',cuff:'#e2a3b1',eyes:[.092,.092],brow:.55,nose:.55,glasses:1,belly:0}};
 const prof=S=>(x,y)=>{let lo=0,hi=S.length-1.0001;for(let i=0;i<26;i++){const m=(lo+hi)/2;sample(S,m)[0]<y?lo=m:hi=m}const s=sample(S,lo),q=Math.min(.999,Math.abs(x/s[1]));return(s[5]||0)+s[2]*(1-q**s[3])**(1/s[3])};
 export function makeChar(kind){const O=OPT[kind];
  const K=new THREE.Group();K.name=O.name;const J={};
- const M={skin:pm('#dc9768',.48),skin2:pm('#d4855a',.45),hair:pm('#1d1b1c',.42),shirt:pm(O.top,.7),shirt2:pm(O.topTrim,.75),short:pm(O.pants,.75),short2:pm('#17181b',.5),shoe:pm(O.shoe,.4),sole:pm(O.sole,.6),nose:pm(O.noseC||'#d4855a',.42),cuff:pm(O.cuff||'#fff',.7),white:pm('#f7f3ea',.35),eye:pm('#ffffff',.18),black:pm('#0e0b0b',.15),zit:pm('#cf4433',.35),navel:pm('#9d5c3a',.8)};
+ const M={skin:skinM('#e3a074'),skin2:skinM('#d4855a'),hair:pm(O.hairC||'#231c1b',.46,{bumpMap:STRAND,bumpScale:3,sheen:.5,sheenColor:new THREE.Color('#7a5a4a'),sheenRoughness:.35}),shirt:pm(O.suit?O.sc||'#565a66':O.top,.82,{map:O.suit?TWEED:STRIPE,bumpMap:WEAVE,bumpScale:.8}),shirt2:pm(O.suit?O.sc2||'#444855':O.topTrim,.8,{bumpMap:WEAVE,bumpScale:.8}),short:pm(O.pants,.82,{bumpMap:WEAVE,bumpScale:.8}),short2:pm('#17181b',.5),shoe:pm(O.shoe,.4),sole:pm(O.sole,.6),nose:pm(O.noseC||'#d4855a',.42),cuff:pm(O.cuff||'#fff',.7),white:pm('#f7f3ea',.35),eye:pm('#fdfaf3',.12,{clearcoat:1,clearcoatRoughness:.05}),iris:pm('#5a3218',.2,{clearcoat:1}),black:pm('#0e0b0b',.15),zit:pm('#cf4433',.35),navel:pm('#9d5c3a',.8)};
  const G=(n,x,y,z,p)=>{const o=new THREE.Group();o.name=n;o.position.set(x,y,z);p.add(o);return J[n]=o};
  const A=(g,m,p,x=0,y=0,z=0)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
  const ball=(r,m,p,x,y,z,sx=1,sy=1,sz=1)=>{const o=A(new THREE.SphereGeometry(r,28,20),m,p,x,y,z);o.scale.set(sx,sy,sz);return o};
@@ -70,7 +82,7 @@ export function makeChar(kind){const O=OPT[kind];
  nose.scale.setScalar(O.nose);
  // eyes
  for(const[n,x,y,r]of[['L',-.195,.52,O.eyes[0]],['R',.19,.515,O.eyes[1]]]){const e=G('eye_'+n,x,y,hz(x,y)-.02,head);e.scale.z=.72;const inn=G('eyeIn_'+n,0,0,0,e);
-  ball(r,M.eye,inn,0,0,0);const p=G('pupil_'+n,0,0,0,inn);ball(r*.46,M.black,p,0,0,r*.8,1,1,.5);ball(r*.12,M.eye,p,-r*.14,r*.16,r*1.0,1,1,.5);
+  ball(r,M.eye,inn,0,0,0);const p=G('pupil_'+n,0,0,0,inn);ball(r*.60,M.iris,p,0,0,r*.70,1,1,.5);ball(r*.42,M.black,p,0,0,r*.84,1,1,.5);const gl=new THREE.MeshBasicMaterial({color:'#fff'});ball(r*.13,gl,p,-r*.17,r*.19,r*1.02,1,1,.5);ball(r*.06,gl,p,r*.17,-r*.13,r*1.02,1,1,.5);
   const lid=G('lid_'+n,0,0,0,e);const lm=(O.bags?M.skin2:M.skin).clone();lm.side=THREE.DoubleSide;(M.lids??=[]).push(lm);A(new THREE.SphereGeometry(r*1.09,32,16,0,2*PI,0,PI/2),lm,lid);
   const low=G('low_'+n,0,0,0,e);low.rotation.x=PI+.62;A(new THREE.SphereGeometry(r*1.07,32,16,0,2*PI,0,PI/2),lm,low)}
  // brows + fuzz
@@ -114,4 +126,4 @@ export function makeChar(kind){const O=OPT[kind];
  const cols=[M.skin,M.skin2,...M.lids].map(m=>[m,m.color.clone()]),GR=new THREE.Color('#8f999e');J.grey=k=>cols.forEach(([m,c])=>m.color.copy(c).lerp(GR,k));
  J.reset=()=>{for(const n of['hips','body','head','arm_L','arm_R','forearm_L','forearm_R','leg_L','leg_R','shin_L','shin_R','tuft','hand_L','hand_R'])J[n].rotation.set(0,0,0);J.arm_L.rotation.z=-.2;J.arm_R.rotation.z=.2;J.forearm_L.rotation.z=.12;J.forearm_R.rotation.z=-.12};
  J.reset();J.pose({oL:1,oR:.85,px:0,py:0,ps:1,mouth:'smirk'});J.kind=kind;return{K,J,M}}
-export const REST={khoai:{oL:1,oR:.95,px:0,py:0,ps:1,mouth:'smirk'},boss:{oL:.62,oR:.62,px:0,py:0,ps:1,mouth:'frown',derp:0},mina:{oL:.6,oR:.6,px:0,py:0,ps:1,mouth:'flat',derp:0}};
+export const REST={khoai:{oL:1,oR:.95,px:0,py:0,ps:1,mouth:'smirk'},boss:{oL:.62,oR:.62,px:0,py:0,ps:1,mouth:'frown',derp:0},ceo:{oL:.7,oR:.85,px:0,py:0,ps:1,mouth:'smirk',derp:.1},mina:{oL:.6,oR:.6,px:0,py:0,ps:1,mouth:'flat',derp:0}};
