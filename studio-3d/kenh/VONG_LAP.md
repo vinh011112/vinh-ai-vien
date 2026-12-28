@@ -22,6 +22,11 @@ Mỗi lần chạy: làm 3 tập mới → cho vào lịch → giao file → bá
 
 Tập 1–24 (bản trước khi có hook) gắn thêm bằng `bash hook.sh 001 …` rồi `can_tieng.sh` → `out/h001.mp4`, bảng cảnh ở `hook.json`.
 
+## 2b. Làm lại các tập kiểu cũ (người dùng yêu cầu 28/12/2026)
+- Danh sách: `kenh/cho_lam_lai.json` (30 tập). Tập 5, 6, 7 đã được gỡ lịch trên YouTube, đang để riêng tư. **Làm lại hết danh sách này trước, rồi mới làm tập 39 trở đi.** 10 video đầu quyết định kênh có được đề xuất hay không, nên chọn chuyện mạnh nhất trước.
+- Viết lại hoàn toàn theo chuẩn mới, chỉ giữ tình huống. File nguồn: `episodes/m001.js` (`id:'m001'`), âm: `episodes/m001.am.json`, video: `out/m001.mp4`.
+- Trong `lich_dang.json` ghi `"ep":"1m"`, `"file":"out/m001.mp4"`: sổ của bot trên máy người dùng đã đánh dấu tập 6, 7 là đăng rồi và máy đã có file cũ, nên không được dùng lại số và tên file cũ. Tiêu đề vẫn ghi `감자 대리 1화`. Xong thì xóa tập đó khỏi `cho_lam_lai.json`.
+
 ## 3. Khi máy (container) mới
 - `git fetch origin claude/brave-dijkstra-x91cac && git checkout claude/brave-dijkstra-x91cac && cd studio-3d && npm i`.
 - `python3 -m venv <v>`; `pip install sherpa-onnx numpy faster-whisper`; đặt `TTS_PY=<v>/bin/python`.
