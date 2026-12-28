@@ -1,7 +1,7 @@
 # Bot đăng video 감자 대리 (chạy trên máy Windows)
 
 ## Dùng lần đầu
-1. Giải nén vào một thư mục riêng, ví dụ `C:\\CamchaBot`. Cần có Python (python.org).
+1. Giải nén vào một thư mục riêng, ví dụ `C:\CamchaBot`. Cần có Python (python.org).
 2. `0_cai_dat.bat`: cài một lần.
 3. `1_dang_nhap.bat`: Edge mở ra, tự đăng nhập YouTube, chọn kênh Camcha Daily, rồi đóng cửa sổ. Bot không hỏi và không lưu mật khẩu; phiên đăng nhập nằm trong `ho_so_trinh_duyet` trên máy này. Không gửi thư mục đó cho ai.
 4. `2_dang_thu_1_video.bat`: đăng thử một tập, mở YouTube Studio xem đúng ngày giờ chưa.
