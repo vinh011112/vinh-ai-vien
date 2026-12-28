@@ -39,19 +39,6 @@
   "state": "scheduled"
  },
  {
-  "ep": 1,
-  "file": "out/h001.mp4",
-  "publishAt": "2026-12-28T11:00:00+09:00",
-  "title": "엘리베이터에서 참다가 뀌었는데 부장님이 탔다 | 감자 대리 1화",
-  "description": "아무도 없는 줄 알았던 퇴근길 엘리베이터. 그런데 문이 열리고… 심지어 멈췄다.\n#감자대리 #직장인공감 #방귀",
-  "tags": [],
-  "uploadId": "8508f737-1bcd-43ad-b978-63b00567d283",
-  "postId": "17d78e03-5144-41f7-b906-7e2c05db4af5",
-  "revision": "510bc363",
-  "youtubeId": null,
-  "state": "draft"
- },
- {
   "ep": 2,
   "file": "out/h002.mp4",
   "publishAt": "2026-12-28T15:00:00+09:00",
@@ -61,8 +48,8 @@
   "uploadId": "3fa24943-f7e4-40fe-8110-abdb056ec8f2",
   "postId": "c1822631-fc46-4293-b4a3-75c3b5833a4e",
   "revision": "51a81049",
-  "youtubeId": null,
-  "state": "draft"
+  "youtubeId": "ZtZX8Daxtk8",
+  "state": "scheduled"
  },
  {
   "ep": 4,
@@ -74,8 +61,8 @@
   "uploadId": "30c8ab13-b8e0-4a75-aaed-51320f310c80",
   "postId": "c472e890-5694-4f0c-8771-5e80ab03edbf",
   "revision": "d9e96ee2",
-  "youtubeId": null,
-  "state": "draft"
+  "youtubeId": "LTBUk-0nCDM",
+  "state": "scheduled"
  },
  {
   "ep": 5,
@@ -85,10 +72,10 @@
   "description": "말해? 말아? 회식 자리에서 벌어진 최고 난도의 눈치 게임.\n#감자대리 #직장인공감 #회식",
   "tags": [],
   "uploadId": "f7af0699-7e25-4f84-b921-302928579d48",
-  "postId": null,
-  "revision": null,
-  "youtubeId": null,
-  "state": "uploaded"
+  "postId": "db5f808f-f017-4df3-95e0-7689294e2391",
+  "revision": "729a45ac",
+  "youtubeId": "v_P-mc2Nfu0",
+  "state": "scheduled"
  },
  {
   "ep": 6,
@@ -375,5 +362,18 @@
   "revision": null,
   "youtubeId": null,
   "state": "uploaded"
+ },
+ {
+  "ep": 1,
+  "file": "out/h001.mp4",
+  "publishAt": "2027-01-05T19:00:00+09:00",
+  "title": "엘리베이터에서 참다가 뀌었는데 부장님이 탔다 | 감자 대리 1화",
+  "description": "아무도 없는 줄 알았던 퇴근길 엘리베이터. 그런데 문이 열리고… 심지어 멈췄다.\n#감자대리 #직장인공감 #방귀",
+  "tags": [],
+  "uploadId": "8508f737-1bcd-43ad-b978-63b00567d283",
+  "postId": "17d78e03-5144-41f7-b906-7e2c05db4af5",
+  "revision": "fe23ec8e",
+  "youtubeId": null,
+  "state": "draft"
  }
 ]
