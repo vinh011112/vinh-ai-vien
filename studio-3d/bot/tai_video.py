@@ -10,8 +10,9 @@ def main():
     lk = json.loads((G/'links.json').read_text(encoding='utf-8')) if (G/'links.json').exists() else {}
     kho = G/'kho'
     if C['kho_git']:
-        r = subprocess.run(['git', '-C', str(kho), 'pull', '--ff-only'] if kho.exists() else ['git', 'clone', '--depth', '1', C['kho_git'], str(kho)])
-        if r.returncode: print('Khong lay duoc kho git, thu cac nguon khac.')
+        try: loi = subprocess.run(['git', '-C', str(kho), 'pull', '--ff-only'] if kho.exists() else ['git', 'clone', '--depth', '1', C['kho_git'], str(kho)]).returncode
+        except FileNotFoundError: loi = 1; print('May chua co Git: cai tai git-scm.com roi chay lai.')
+        if loi: print('Khong lay duoc kho git, thu cac nguon khac.')
     thieu = []
     for x in ds:
         p = tep(x); tam = p.with_suffix('.tam'); ok = False
