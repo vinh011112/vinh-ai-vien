@@ -191,7 +191,7 @@ function draw(t){const s=EP.shots.findLast(x=>t>=x.t0-1e-6),q=t-s.t0;for(const k
  else{ct=v(0,2.0,0);cp=v(0,2.4,lerp(10.1,9.6,u))}
  {const i=EP.shots.indexOf(s);const an=s.ang??(EP.fast&&ty!='wide'&&ty!='board'?[[-.9,.12],[.75,-.35],[-.35,.3],[1.0,.1],[-.7,-.4],[.4,.05]][i%6]:[0,0]);cp.x+=an[0];cp.y+=an[1];cp.x+=sin(t*1.7)*.02;cp.y+=cos(t*1.3)*.016;let zf=1;for(const[a,z]of s.zoom||[])if(q>=a)zf=lerp(zf,z,back((q-a)/.14));cp.sub(ct).multiplyScalar(1/zf).add(ct);cam.up.set(s.roll?sin(s.roll):0,1,0)}
  const[sh]=at(s.shake||0,q);cam.setViewOffset(W,H,0,-(s.dy??(s.fx?.some(f=>f[0]=='chat'||f[0]=='mic'||f[0]=='web')?330:40)),W,H);cam.position.copy(cp);cam.position.x+=sin(t*71)*sh;cam.position.y+=cos(t*83)*sh;cam.lookAt(ct);cam.updateMatrixWorld();
- const dk=s.dark||0;const lk=LK[s.set]||LK0;key.color.set(lk[0]);rim.color.set(lk[2]);rim2.color.set(lk[3]);hemi.intensity=lk[4]*(1-dk*.6);key.intensity=lk[1]*(1-dk*.6);rim.intensity=2.4;S.environmentIntensity=.34*(1-dk*.5);key.position.set(-3.6,6.2,6);LM.uniforms.f.value=cp.distanceTo(ct);S.updateMatrixWorld(true);shoot();g.drawImage(R.domElement,0,0);
+ const dk=s.dark||0;const lk=LK[s.set]||LK0;key.color.set(lk[0]);rim.color.set(lk[2]);rim2.color.set(lk[3]);hemi.intensity=lk[4]*(1-dk*.6);key.intensity=lk[1]*(1-dk*.6);rim.intensity=2.4;S.environmentIntensity=.34*(1-dk*.5);key.position.set(-3.6,6.2,6);LM.uniforms.f.value=ty=='board'?cp.z+1.4:cp.distanceTo(ct);S.updateMatrixWorld(true);shoot();g.drawImage(R.domElement,0,0);
  for(const f of s.fx||[]){const[n,a=0,b=99,o]=f;if(q>=a&&q<b)FX[n](q-a,t,o)}
  for(const x of s.pop||[])pop(q,t,...x);for(const x of s.say||[])(EP.fast?line:say)(q,...x);for(const x of s.cap||[]){const[a,b,ko,en,o]=x;cap(q,t,a,b,ko,en,{first:s.t0==0,...o})}
 }

@@ -1,7 +1,7 @@
 const O={at:[0,-.05],sit:1},S={at:[0,-.35]},T={at:[1.02,-.6],sit:1},m=(t,who,ko,en)=>({t,who,ko,en,v:0}),ch=(n,msgs)=>[['chat',0,99,{title:'부장님',msgs:msgs.slice(-3),still:msgs.length>1?1:0,n}]];
 const M1=m(0,'me','도착했습니다','Arrived.'),M2=m(0,'me','1번 칸 확보했습니다','Stall 1 secured.'),M3=m(0,'me','현재 진행률 40%','Progress: 40%'),M4=m(0,'부장님','그만해','STOP'),M5=m(0,'me','문제가 발생했습니다','We have a problem.'),M6=m(0,'부장님','뭔데','What'),M7=m(0,'me','휴지가 없습니다','No toilet paper.'),at=(x,t)=>({...x,t});
 export default{id:'ep038',fast:1,title:'화장실도 보고하라길래 진짜 보고했다',shots:[
-{set:'meeting',cam:'board',props:['slide'],zoom:[['L0+.95',1.07]],mood:'tense',cast:{A:{at:[-.72,-.6],pose:[[0,'stand'],['L0+.8','point']],face:'talkBig'}},a:[[0,'tada']],l:[['A','오늘의 대변 실적!\n발표하겠습니다!',"Today's POOP report, everyone!",{st:'shout'}]]},
+{set:'meeting',cam:'board',props:['slide'],zoom:[['L0+.95',1.07]],mood:'tense',cast:{A:{at:[-.72,-.6],pose:[[0,'stand'],['L0+.8','point']],face:'talkBig'}},a:[[0,'tada']],l:[['A','오늘의 대변 실적!\n발표하겠습니다!',"Today's POOP report, everyone!",{st:'shout',y:1600}]]},
 {set:'meeting',cam:'cu:B',zoom:[[.12,1.25]],mood:'none',cast:{B:{...O,face:'shock'}},a:[[0,'sting']],l:[['B','저 미친놈이…',"He's insane…",{st:'low+drag'}]],post:.25},
 {set:'office',cam:'mid:B',mood:'jazz',cast:{B:{...S,pose:'cross',face:'talk'}},a:[[0,'steps',.5]],cap:[[0,1.3,'세 시간 전','3 hours earlier',{y:300,size:130,v:0}]],l:[['B','야, 감자. 어디 가?','Hey Potato. Where to?',{w:.15}]]},
 {set:'office',cam:'cu:A',mood:'jazz',cast:{A:{...S,pose:'belly',face:'hold'}},a:[[0,'rumble',.7]],l:[['A','화장실이요!','Toilet!',{st:'panic'}]]},
@@ -11,7 +11,7 @@ export default{id:'ep038',fast:1,title:'화장실도 보고하라길래 진짜 �
 {set:'office',cam:'cu:C',mood:'none',cast:{C:{...O,pose:'type',face:'flat'}},a:[[0,'type',1]],l:[['C','둘 다 미쳤네','They’re both nuts.',{st:'flat'}]]},
 {set:'office',cam:'mid:A',mood:'party',zoom:[[.05,1.2]],shake:.02,cast:{A:{...S,pose:'reach',face:'scream'}},l:[['A','부장님! 큰 거\n다녀오겠습니다!','SIR! GOING FOR NUMBER TWO!',{st:'shout'}]]},
 {set:'office',cam:'cu:B',mood:'none',cast:{B:{...S,pose:'cheeks',face:'talkBig'}},l:[['B','조용히 말해, 인마!','Keep it DOWN!',{st:'shout'}]]},
-{set:'office',cam:'two:A,B',ang:[.5,.1],zoom:[[.1,1.45]],mood:'sneaky',cast:{A:{at:[.36,-.32],ry:-.9,pose:'cover',face:'smug',look:-.5},B:{at:[-.36,-.35],face:'stare'}},l:[['A','큰 거… 다녀오겠습니다…','Number… two…',{st:'whisper+drag'}]]},
+{set:'office',cam:'two:A,B',ang:[.5,.1],zoom:[[.1,1.45]],mood:'sneaky',cast:{A:{at:[.56,-.25],ry:-.9,pose:'cover',face:'smug',look:-.5},B:{at:[-.46,-.35],face:'stare'}},l:[['A','큰 거… 다녀오겠습니다…','Number… two…',{st:'whisper+drag'}]]},
 {set:'office',cam:'cu:B',mood:'none',shake:.03,cast:{B:{...S,pose:'panic',face:'scream'}},l:[['B','귀에다 하지 마!','NOT IN MY EAR!',{st:'shout+high'}]]},
 {d:1.5,set:'office',cam:'cu:B',mood:'sneaky',props:['phoneB'],cast:{B:{...O,pose:'phone',face:'flat'}},a:[[.1,'ding'],[.8,'ding']],fx:ch('',[at(M1,.05),at(M2,.75)])},
 {d:.95,set:'restroom',cam:'cu:A',mood:'sneaky',props:['phoneA'],cast:{A:{...T,at:[1.02,-.6],pose:'phone',face:'strain'}},shake:.015,a:[[.05,'toot'],[.45,'ding']],fx:ch('',[M1,M2,at(M3,.4)])},

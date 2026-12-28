@@ -39,7 +39,7 @@ Trạng thái: tập 1 dựng riêng trong `ep001/`; tập 2–25 trong `episode
 35. [x] Xin nghỉ "đi khám bệnh" rồi gặp sếp ở chỗ chơi
 36. [x] Xong việc mà không ai dám về trước
 37. [x] Bệnh "넵": trả lời 넵 cho mọi thứ
-38. [ ] Khóc trên xe buýt, cả xe đưa kẹo
+38. [ ] Đi vệ sinh cũng phải báo cáo (bản mẫu phong cách mới)
 39. [ ] Điện thoại trong thang máy kêu, ai cũng lục túi
 40. [ ] Khen anh tầng khác "thơm mùi hoa", hóa ra là thuốc lá điện tử
 41. [ ] Đưa bánh cho bác tài mệt mỏi
@@ -48,7 +48,7 @@ Trạng thái: tập 1 dựng riêng trong `ep001/`; tập 2–25 trong `episode
 44. [ ] Chủ quán karaoke tưởng hai chị em là vợ chồng
 45. [ ] Bị nhốt trong quán karaoke xu nửa đêm
 46. [ ] Tưởng người đi xin việc là đối tượng xem mắt
-47. [ ] Đi vệ sinh cũng phải báo cáo
+47. [ ] Khóc trên xe buýt, cả xe đưa kẹo
 48. [ ] Không uống rượu ở tiệc công ty, thành tài xế của cả nhóm
 49. [ ] Cãi nhau to với sếp
 50. [ ] Mua sắm online trong giờ, sếp đứng sau

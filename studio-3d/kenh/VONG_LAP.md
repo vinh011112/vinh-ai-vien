@@ -6,9 +6,13 @@ Mỗi lần chạy: làm 3 tập mới → cho vào lịch → giao file → bá
 **Từ 28/12/2026 không đăng qua vidIQ nữa (người dùng yêu cầu).** Bot trên máy người dùng tải video và hẹn lịch: xem `bot/README.md`. Phiên này chỉ làm tập mới, thêm vào `lich_dang.json` và giao file.
 
 ## 2. Làm tập mới
-1. Lấy 3 tập chưa đánh dấu trong `KE_HOACH_100_TAP.md`, viết theo mục "Cách viết" của `KHO_CHUYEN_THAT.md`. Mẫu tốt nhất: `episodes/ep026.js`, `ep027.js`.
-2. Bắt buộc: cảnh đầu 3 giây là khoảnh khắc sốc nhất, có dòng chữ lớn ở trên (`y:240,size:130`) và có tiếng động ngay từ giây 0; cảnh cuối `...CTA[n]` (xoay vòng 0–3); tổng 75–85 giây.
-3. `bash build.sh`; xem ảnh tĩnh: `cd build && node st.js ep031:1:.5 …` (tập:cảnh:tỉ lệ; chép `kenh/cong_cu/st.js` vào `build/` trước).
+1. Lấy 3 tập chưa đánh dấu trong `KE_HOACH_100_TAP.md`, viết theo mục "Cách viết" của `KHO_CHUYEN_THAT.md`. Mẫu duy nhất: `episodes/ep038.js` (`fast:1`). Không viết theo kiểu ep001–ep037 nữa.
+2. Bắt buộc: 40–55 giây, 30–40 cảnh, trung bình 1,2–1,6 giây một cảnh, đổi người/góc máy ở gần như mọi câu.
+   - Thoại đặt trong `l:[[ai, chữ, tiếng Anh, {w, st, y}]]`; độ dài cảnh tự tính theo giọng thật, không điền `d` trừ cảnh không lời. `w` = nghỉ trước câu, `post` = nghỉ sau cảnh, `y` = chỗ đặt chữ (đừng che miệng). Mốc trong cảnh viết `'L0+.4'` (đầu câu 0) hoặc `'E0'` (cuối câu 0).
+   - Diễn giọng `st`: shout, whisper, cry, panic, drag, flat, low, high, ghép bằng `+`. Mỗi tập ít nhất 6 kiểu khác nhau.
+   - Hình: `zoom:[[giây, hệ số]]` cho cú giật máy, `shake`, `cam:'board'` + `props:['slide']` khi cần thấy bảng. Mỗi tập có ít nhất một hình tếu riêng (đạo cụ mới) thấy được ngay giây đầu.
+   - Nhân vật: A, B, C, X (giám đốc tóc bạc). Hai người đứng sát nhau phải xem ảnh tĩnh, đầu không được lún vào nhau.
+3. `bash build.sh`; `bash tts.sh ep031`, rồi ảnh tĩnh chia 4 luồng: `for k in 0 1 2 3;do node shot.js sheet ep031 $k 4 & done;wait` → `build/ep031/s/`.
 4. `bash render.sh ep031` → `out/ep031.mp4`.
 5. `bash can_tieng.sh out/ep031.mp4` (đưa về −14 LUFS), rồi `bash kenh/cong_cu/kiem_tra.sh out/ep031.mp4`: không khung đen, khoảng −15 đến −13 LUFS, đỉnh dưới 0 dB, nghe máy trung bình từ 0.85. Câu nào dưới 0.75 thì đổi cách nói hoặc `patch.py` + `redraw.sh`. Tập không đạt thì không cho vào lịch.
    Không dùng nhiễu trắng làm nền hay hiệu ứng dài: người dùng đã phàn nàn tiếng "ồn ào ào". Âm mới phải là tiếng có cao độ hoặc nhiễu đã lọc trầm (`soft()` trong `audio.py`).
