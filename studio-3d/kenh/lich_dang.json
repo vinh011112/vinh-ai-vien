@@ -106,5 +106,15 @@
   "youtubeId": null,
   "state": "ready",
   "publishAt": "2026-12-30T11:00:00+09:00"
+ },
+ {
+  "ep": "24m",
+  "title": "부장님 뒷담화하는데 바로 뒤에 있었다 | 감자 대리 24화",
+  "description": "부장님 노래가 염소 같다고 했다. 뒤에서 염소 소리가 났다.\n#감자대리 #직장인공감 #뒷담화",
+  "file": "out/m024.mp4",
+  "tags": [],
+  "youtubeId": null,
+  "state": "ready",
+  "publishAt": "2026-12-30T15:00:00+09:00"
  }
 ]
