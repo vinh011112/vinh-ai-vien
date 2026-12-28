@@ -1,7 +1,7 @@
 #!/bin/bash
 cd "$(dirname "$0")"; mkdir -p build out
-ls episodes/ep*.js | sed 's#.*/\(.*\).js#import \1 from "./\1.js";#' > episodes/index.js
-echo "export default [$(ls episodes/ep*.js | sed 's#.*/\(.*\).js#\1#' | paste -sd,)];" >> episodes/index.js
+ls episodes/{ep,m}0*.js | sed 's#.*/\(.*\).js#import \1 from "./\1.js";#' > episodes/index.js
+echo "export default [$(ls episodes/{ep,m}0*.js | sed 's#.*/\(.*\).js#\1#' | paste -sd,)];" >> episodes/index.js
 npx esbuild entry.js --bundle --format=iife --outfile=build/bundle.js --log-level=error || exit 1
 python3 - <<'P'
 import base64

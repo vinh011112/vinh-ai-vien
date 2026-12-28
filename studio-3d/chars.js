@@ -10,7 +10,7 @@ const TWEED=cvs(256,256,(x,w,h)=>{x.fillStyle='#fff';x.fillRect(0,0,w,h);for(let
 const STRIPE=cvs(256,256,(x,w,h)=>{x.fillStyle='#fff';x.fillRect(0,0,w,h);for(let i=0;i<w;i+=16){x.fillStyle='rgba(120,150,205,.38)';x.fillRect(i,0,3,h)}},3,1,1);
 const PORE=cvs(512,512,(x,w,h)=>{x.fillStyle='#888';x.fillRect(0,0,w,h);for(let i=0;i<5200;i++){x.fillStyle=rn()<.5?'rgba(60,60,60,.30)':'rgba(205,205,205,.30)';x.beginPath();x.arc(rn()*w,rn()*h,.8+rn()*1.9,0,7);x.fill()}},3,2);
 const TONE=cvs(512,512,(x,w,h)=>{x.fillStyle='#fff';x.fillRect(0,0,w,h);blobs(x,w,h,46,30,95,'214,92,60',.28);blobs(x,w,h,30,30,80,'255,236,190',.32);for(let i=0;i<120;i++){x.fillStyle='rgba(150,78,42,.20)';x.beginPath();x.arc(rn()*w,rn()*h,1+rn()*1.6,0,7);x.fill()}},1,1,1);
-const STRAND=cvs(1024,64,(x,w,h)=>{x.fillStyle='#777';x.fillRect(0,0,w,h);for(let i=0;i<900;i++){const k=rn()*255|0;x.fillStyle=`rgba(${k},${k},${k},.55)`;x.fillRect(rn()*w,0,1+rn()*2.5,h)}},3,1);
+export const STRAND=cvs(1024,64,(x,w,h)=>{x.fillStyle='#777';x.fillRect(0,0,w,h);for(let i=0;i<900;i++){const k=rn()*255|0;x.fillStyle=`rgba(${k},${k},${k},.55)`;x.fillRect(rn()*w,0,1+rn()*2.5,h)}},3,1);
 const skinM=c=>pm(c,.5,{map:TONE,bumpMap:PORE,bumpScale:.5,sheen:.55,sheenColor:new THREE.Color('#ff7a4a'),sheenRoughness:.45,clearcoat:.12,clearcoatRoughness:.55});
 const sg=(v,p)=>Math.sign(v)*Math.abs(v)**p;
 const cr=(a,b,c,d,t)=>.5*(2*b+(c-a)*t+(2*a-5*b+4*c-d)*t*t+(3*b-a-3*c+d)*t*t*t);
