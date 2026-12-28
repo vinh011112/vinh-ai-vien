@@ -414,5 +414,44 @@
   "revision": null,
   "youtubeId": null,
   "state": "ready"
+ },
+ {
+  "ep": 35,
+  "file": "out/ep035.mp4",
+  "publishAt": "2027-01-07T11:00:00+09:00",
+  "title": "아프다고 병가 내고 노래방 갔는데 부장님을 만났다 | 감자 대리 35화",
+  "description": "분명히 아프다고 했다. 그런데 부장님도 아프다고 했다.\n#감자대리 #직장인공감 #병가",
+  "tags": [],
+  "uploadId": null,
+  "postId": null,
+  "revision": null,
+  "youtubeId": null,
+  "state": "ready"
+ },
+ {
+  "ep": 36,
+  "file": "out/ep036.mp4",
+  "publishAt": "2027-01-07T15:00:00+09:00",
+  "title": "일이 끝났는데 아무도 퇴근을 안 한다 | 감자 대리 36화",
+  "description": "여섯 시 일 분. 다들 서로 눈치만 보고 있다. 부장님까지.\n#감자대리 #직장인공감 #퇴근",
+  "tags": [],
+  "uploadId": null,
+  "postId": null,
+  "revision": null,
+  "youtubeId": null,
+  "state": "ready"
+ },
+ {
+  "ep": 37,
+  "file": "out/ep037.mp4",
+  "publishAt": "2027-01-07T19:00:00+09:00",
+  "title": "엄마 카톡에도 “넵, 확인했습니다”라고 보냈다 | 감자 대리 37화",
+  "description": "부장님한테는 1초, 엄마한테는 사흘. 넵병에 걸린 직장인의 최후.\n#감자대리 #직장인공감 #넵병",
+  "tags": [],
+  "uploadId": null,
+  "postId": null,
+  "revision": null,
+  "youtubeId": null,
+  "state": "ready"
  }
 ]

@@ -20,9 +20,9 @@ Các bài đều ẩn danh, chưa kiểm chứng. **Chỉ lấy tình huống**,
 | 32 ✔ | Người mới gửi nhầm mail rủ ăn trưa cho 186 người | Cả công ty kéo đến thật, vì ai cũng ăn một mình | [FMKorea](https://www.fmkorea.com/best/10637220021) |
 | 33 ✔ | Bốc hết đồ ăn vặt ở phòng trà về nhà | Mang về vì sống một mình, tủ lạnh trống | [Khan](https://www.khan.co.kr/article/202501110600001), [FN](https://www.fnnews.com/news/202401261041048883) |
 | 34 ✔ | Mẹ gọi tới công ty xin cho con nghỉ | Sếp nghe máy rồi bị mẹ dặn dò luôn | [Nate Pann](https://pann.nate.com/talk/375086616) |
-| 35 | Xin nghỉ "đi khám bệnh" rồi gặp sếp ở chỗ chơi | Sếp cũng khai ốm | [E-Daily, khảo sát](https://edaily.co.kr/News/Read?mediaCodeNo=257&newsId=01968006609601472) |
-| 36 | Xong việc mà không ai dám về trước | Sếp cũng đợi mọi người về mới dám về | [E-Daily, khảo sát](https://edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02482966602774808) |
-| 37 | Bệnh "넵": trả lời 넵 cho mọi thứ | Mẹ nhắn "ăn cơm chưa", trả lời "넵 확인했습니다" | [Herald](https://news.heraldcorp.com/view.php?ud=20171128000446) |
+| 35 ✔ | Xin nghỉ "đi khám bệnh" rồi gặp sếp ở chỗ chơi | Sếp cũng khai ốm | [E-Daily, khảo sát](https://edaily.co.kr/News/Read?mediaCodeNo=257&newsId=01968006609601472) |
+| 36 ✔ | Xong việc mà không ai dám về trước | Sếp cũng đợi mọi người về mới dám về | [E-Daily, khảo sát](https://edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02482966602774808) |
+| 37 ✔ | Bệnh "넵": trả lời 넵 cho mọi thứ | Mẹ nhắn "ăn cơm chưa", trả lời "넵 확인했습니다" | [Herald](https://news.heraldcorp.com/view.php?ud=20171128000446) |
 | 38 | Khóc trên xe buýt, cả xe đưa kẹo | Bà cụ hỏi "bị đuổi việc à", đúng thật | [Threads](https://www.threads.com/@y.m.p.k.717/post/DIn4qb0yv13) |
 | 39 | Điện thoại trong thang máy kêu, ai cũng lục túi | Tiếng kêu là của sếp: tin nhắn từ chối vay | [Threads](https://www.threads.com/@89yeonseo/post/DG7CNp9Tm1n) |
 | 40 | Khen anh tầng khác "thơm mùi hoa", hóa ra là thuốc lá điện tử | Tự mua nước hoa y hệt | [Threads](https://www.threads.com/@luvy._.kk/post/DaDCtyYmdO1) |
