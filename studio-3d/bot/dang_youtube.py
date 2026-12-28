@@ -1,4 +1,4 @@
-# bot 2: schedule the downloaded episodes in YouTube Studio, using the user's own signed-in Edge profile
+# bot 2: schedule the downloaded episodes in YouTube Studio, in the bot's own browser (Chrome if installed, else Playwright's Chromium)
 #   python dang_youtube.py --dang-nhap   open the bot's browser so the user can sign in by hand (once)
 #   python dang_youtube.py --thu         one video only
 #   python dang_youtube.py --lam-lai     forget an interrupted episode after its draft was deleted
@@ -8,7 +8,7 @@ import os, re, subprocess, sys, time
 from datetime import datetime, timedelta
 from playwright.sync_api import sync_playwright, TimeoutError as Het
 from chung import C, G, KST, bo, con_lai, ghi, lich, nhat_ky, tep
-HOSO = G/'ho_so_trinh_duyet'; ANH = G/'anh_loi'
+HOSO = G/'ho_so_bot'; DA_VAO = G/'da_dang_nhap.txt'; ANH = G/'anh_loi'
 GOC = os.environ.get('STUDIO_GOC', 'https://studio.youtube.com')
 THANG = {m: i+1 for i, m in enumerate('jan feb mar apr may jun jul aug sep oct nov dec'.split())}
 class Dung(Exception): pass
@@ -62,7 +62,10 @@ def dang(tr, x):
     tr.goto(f"{GOC}/channel/{C['kenh']}/videos/upload?d=ud", wait_until='domcontentloaded')
     o = tr.locator('input[type=file]').first
     try: o.wait_for(state='attached', timeout=60000)
-    except Het: raise Dung('Khong thay khung tai video. Co the chua dang nhap: chay 1_dang_nhap.bat')
+    except Het:
+        if 'accounts.google' in tr.url or 'ServiceLogin' in tr.url:
+            DA_VAO.unlink(missing_ok=True); raise Dung('Bot chua dang nhap YouTube. Chay lai, dang nhap trong cua so bot mo ra roi dong no.')
+        raise Dung(f'Khong thay khung tai video o {tr.url[:80]}')
     if C['kenh'] not in tr.url: raise Dung('Dang mo sai kenh YouTube. Chay 1_dang_nhap.bat va chon dung kenh Camcha Daily.')
     o.set_input_files(str(tep(x)))
     td = tr.locator('#title-textarea #textbox').first
@@ -115,22 +118,33 @@ def dang(tr, x):
     tr.wait_for_timeout(2500)
     ghi(x['ep'], trang_thai='da hen', gio=x['publishAt'], youtube=ma)
     print(f"  da hen {d:%d/%m %H:%M} gio Han  https://youtu.be/{ma}", flush=True)
-def dong_edge_cu():
-    """close a leftover Edge that still holds the bot's own profile; the user's normal Edge is not touched"""
+def trinh_duyet():
+    """path of the bot's browser. Edge is not used: Windows hands the bot's window to the Edge that is already open"""
+    if os.environ.get('TRINH_DUYET_EXE'): return os.environ['TRINH_DUYET_EXE']
+    for v in ('%ProgramFiles%', '%ProgramFiles(x86)%', '%LocalAppData%'):
+        e = os.path.expandvars(v+r'\Google\Chrome\Application\chrome.exe')
+        if os.path.exists(e): return e
+    with sync_playwright() as p: e = p.chromium.executable_path
+    if not os.path.exists(e):
+        print('Dang tai trinh duyet rieng cho bot (chi lan dau)...', flush=True)
+        subprocess.run([sys.executable, '-m', 'playwright', 'install', '--no-shell', 'chromium'])
+    if not os.path.exists(e): raise SystemExit('Khong tai duoc trinh duyet cho bot. Xem mang roi chay lai.')
+    return e
+def dong_cu():
+    """close a leftover browser that still holds the bot's own profile; no other window is touched"""
     if os.name != 'nt': return
     lenh = '''$h=$env:HOSO_BOT
-function T{@(Get-CimInstance Win32_Process -Filter "Name='msedge.exe'"|?{$_.CommandLine -and $_.CommandLine.Contains($h) -and -not $_.CommandLine.Contains('--type=')})}
-$p=T; if($p.Count){'Dong Edge cu cua bot...'; $p|%{taskkill /PID $_.ProcessId 2>&1|Out-Null}
+function T{@(Get-CimInstance Win32_Process -Filter "Name='chrome.exe'"|?{$_.CommandLine -and $_.CommandLine.Contains($h) -and -not $_.CommandLine.Contains('--type=')})}
+$p=T; if($p.Count){'Dong trinh duyet cu cua bot...'; $p|%{taskkill /PID $_.ProcessId 2>&1|Out-Null}
 for($i=0;$i -lt 8 -and (T).Count;$i++){Start-Sleep 1}
 T|%{Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue}; Start-Sleep 2}'''
     try: subprocess.run(['powershell', '-NoProfile', '-Command', lenh], env={**os.environ, 'HOSO_BOT': str(HOSO)}, timeout=60)
-    except Exception as e: print('Khong tu dong duoc Edge cu:', e)
+    except Exception as e: print('Khong tu dong duoc trinh duyet cu:', e)
 def dang_nhap():
-    e = next((p for p in (os.path.expandvars(v+r'\Microsoft\Edge\Application\msedge.exe') for v in ('%ProgramFiles(x86)%', '%ProgramFiles%', '%LocalAppData%')) if os.path.exists(p)), None)
-    if not e: raise SystemExit('Khong tim thay Microsoft Edge.')
-    print('Dang nhap YouTube trong cua so vua mo, chon kenh Camcha Daily, roi DONG cua so do lai.')
-    dong_edge_cu()
-    subprocess.run([e, f'--user-data-dir={HOSO}', '--no-first-run', '--disable-background-mode', f"{GOC}/channel/{C['kenh']}"])
+    e = trinh_duyet(); dong_cu()
+    print('\n>>> Mot cua so trinh duyet RIENG CUA BOT vua mo.\n>>> 1. Dang nhap Google, chon kenh Camcha Daily, cho thay trang YouTube Studio.\n>>> 2. DONG cua so do lai. Bot se tu chay tiep.\n', flush=True)
+    subprocess.run([e, f'--user-data-dir={HOSO}', '--no-first-run', '--no-default-browser-check', '--disable-background-mode', f"{GOC}/channel/{C['kenh']}"])
+    dong_cu(); DA_VAO.write_text('ok')
 def tu_chay():
     """Windows task: every day at 20:00, or as soon as the PC is on again after a missed run"""
     lenh = '''$ErrorActionPreference='Stop'
@@ -158,14 +172,15 @@ def main():
     ds = xep_lai(ds, now)
     if '--thu' in sys.argv: ds = ds[:1]
     if not ds: print('Khong co video nao can dang.'); return
+    if not DA_VAO.exists():
+        if not sys.stdout.isatty() and not os.environ.get('AN'): raise SystemExit('Bot chua dang nhap YouTube: chay BAM_FILE_NAY.bat.')
+        if not os.environ.get('AN'): dang_nhap()
+    exe = trinh_duyet(); dong_cu()
     with sync_playwright() as p:
-        k = dict(headless=bool(os.environ.get('AN')), timezone_id='Asia/Seoul', viewport={'width': 1360, 'height': 900})
-        if os.environ.get('TRINH_DUYET_EXE'): k['executable_path'] = os.environ['TRINH_DUYET_EXE']
-        elif C['trinh_duyet']: k['channel'] = C['trinh_duyet']
-        dong_edge_cu()
+        k = dict(executable_path=exe, headless=bool(os.environ.get('AN')), timezone_id='Asia/Seoul', viewport={'width': 1360, 'height': 900})
         try: t = p.chromium.launch_persistent_context(str(HOSO), **k)
         except Exception as e:
-            print('KHONG MO DUOC EDGE. Dong het cua so Edge roi chay lai. Neu van loi, khoi dong lai may.\n' + str(e)[:300]); sys.exit(1)
+            print('KHONG MO DUOC TRINH DUYET CUA BOT.\n' + str(e)[:200] + '\n...\n' + '\n'.join(l for l in str(e).splitlines() if '[err]' in l or '[out]' in l or 'exit' in l)[-600:]); sys.exit(1)
         tr = t.pages[0] if t.pages else t.new_page()
         tr.on('dialog', lambda h: h.accept())
         for i, x in enumerate(ds):
