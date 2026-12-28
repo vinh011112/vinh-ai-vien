@@ -25,8 +25,11 @@ mu=np.zeros(N);pos={}
 for a,b,n,g,*st in C['nhac']:
     a,b=at(a),min(D,at(b));x=cache.setdefault('nhac/'+n,rd(f'sfx/nhac/{n}.ogg'));s=st[0] if st else pos.get(n,0);y=x[int(s*sr):int((s+b-a)*sr)].copy();y*=.14*g/np.sqrt((y**2).mean());k=int(.03*sr);y[:k]*=np.linspace(0,1,k);y[-k:]*=np.linspace(1,0,k);i=int(a*sr);m=min(len(y),N-i);mu[i:i+m]+=y[:m];pos[n]=s+b-a
 def env(x,h):k=int(h*sr);return np.convolve((np.convolve(abs(x),np.ones(882)/882,'same')>.012).astype(float),np.ones(k)/k,'same')
-talk=np.clip(env(V,.12)*1.4,0,1);r=np.sqrt((V[abs(V)>.02]**2).mean());V=V*.2/r
-L=V+fx*(1-.45*talk)+mu*(1-.5*talk);out=np.tanh(L*1.1);out*=.86/abs(out).max();out[-2200:]*=np.linspace(1,0,2200)
-f=lambda x:20*np.log10(np.sqrt((x**2).mean())+1e-9);T=talk>.5;print('under speech: voice %.1f  effects %.1f  music %.1f dB'%(f(V[T]),f((fx*(1-.45*talk))[T]),f((mu*(1-.5*talk))[T])))
+talk=np.clip(env(V,.12)*1.4,0,1);low=np.zeros(N)
+for l in LN:
+    if l['who'] in 'BXG':low[int(max(0,l['at']-.05)*sr):int((l['at']+l['dur']+.05)*sr)]=1   # deeper voices: push effects and music further down
+low=np.convolve(low,np.ones(2205)/2205,'same');r=np.sqrt((V[abs(V)>.02]**2).mean());V=V*.2/r
+L=V+fx*(1-(.45+.25*low)*talk)+mu*(1-(.5+.25*low)*talk);out=np.tanh(L*1.1);out*=.86/abs(out).max();out[-2200:]*=np.linspace(1,0,2200)
+f=lambda x:20*np.log10(np.sqrt((x**2).mean())+1e-9);T=talk>.5;print('under speech: voice %.1f  effects %.1f  music %.1f dB'%(f(V[T]),f((fx*(1-(.45+.25*low)*talk))[T]),f((mu*(1-(.5+.25*low)*talk))[T])))
 w=wave.open(B+'am.wav','wb');w.setnchannels(1);w.setsampwidth(2);w.setframerate(sr);w.writeframes((out*32767).astype('<i2').tobytes());w.close()
 subprocess.run(['ffmpeg','-loglevel','error','-y','-i',f'out/{ep}.mp4','-i',B+'am.wav','-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','192k','-movflags','+faststart',B+'x.mp4'],check=True);os.replace(B+'x.mp4',f'out/{ep}.mp4');print(len(log),'sounds',len(set(n for _,n in log)),'different')

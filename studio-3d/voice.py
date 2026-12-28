@@ -41,7 +41,7 @@ def gen(text,who,speed):
     if best[0]<.7:print('  unclear %.2f'%best[0],who,text)
     return best[1]
 # ---- acting: funny character voices. st = 'shout' 'whisper' 'cry' 'panic' 'drag' 'flat' 'low' 'high', several joined with +
-FUN={'A':(5,1.24,1.17),'B':(9,.84,1.10),'C':(2,1.08,1.05),'X':(6,.92,1.0)}
+FUN={'A':(5,1.24,1.08),'B':(9,.97,1.02),'C':(2,1.08,.98),'X':(6,1.05,.94)}
 def warp(x,rate):
     pos=np.cumsum(rate);pos=pos[pos<len(x)-1];return np.interp(pos,np.arange(len(x)),x)
 def act(x,who,st):
@@ -52,10 +52,11 @@ def act(x,who,st):
     if 'cry' in st:r*=1+.055*np.sin(2*np.pi*7.5*ti)
     if 'drag' in st:r*=1-.42*np.clip((u-.62)/.38,0,1)
     if 'high' in st:r*=1.14
-    if 'low' in st:r*=.86
+    if 'low' in st:r*=.93
     if 'shout' in st:r*=1.05+.05*np.sin(np.pi*u)
     y=warp(x,r)
-    if who=='B':y=y*(1+.22*np.sin(2*np.pi*52*np.arange(len(y))/sr))                       # gravel
+    if who in 'BX':                                                                          # clear, not boomy: thin the lows, lift the consonants
+        F=np.fft.rfftfreq(len(y),1/sr);H=(.35+.65/(1+(170/np.maximum(F,1))**4))*(1-.35*np.exp(-((F-280)/130)**2))*(1+.9*np.exp(-((np.log2(np.maximum(F,1)/3000))/.8)**2));y=np.fft.irfft(np.fft.rfft(y)*H,len(y));y*=np.sqrt((x**2).mean()/max(1e-9,(y**2).mean()))
     if 'shout' in st:y=np.tanh(y*3.2)*.42
     if 'whisper' in st:
         from numpy.random import default_rng
@@ -65,7 +66,7 @@ def act(x,who,st):
 import hashlib,pathlib
 CD=pathlib.Path('build/voice_cache');CD.mkdir(parents=True,exist_ok=True)
 def take(l):
-    st=l.get('st') or '';k=CD/(hashlib.md5(repr((l['text'],l['who'],st,FUN.get(l['who']))).encode()).hexdigest()+'.npy')
+    st=l.get('st') or '';k=CD/(hashlib.md5(repr((l['text'],l['who'],st,FUN.get(l['who']),'v2' if l['who'] in 'BX' else '')).encode()).hexdigest()+'.npy')
     if k.exists():return np.load(k)
     old=CAST[l['who']];CAST[l['who']]=FUN.get(l['who'],old);x=act(gen(l['text'],l['who'],1),l['who'],st);CAST[l['who']]=old
     i=np.where(abs(x)>.012)[0];x=x[max(0,i[0]-200):i[-1]+900].astype('float32');np.save(k,x);return x
