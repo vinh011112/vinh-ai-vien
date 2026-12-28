@@ -57,6 +57,29 @@ def xep_lai(ds, now):
         t = next(v for v in o if v >= som and v not in ban); ban.add(t)
         print(f"Tap {x['ep']}: gio cu khong dung duoc, doi sang {t:%d/%m %H:%M}."); x['publishAt'] = t.isoformat(); giu.append(x)
     return sorted(giu, key=lambda x: x['publishAt'])
+BANG = ('ytcp-video-share-dialog', 'ytcp-uploads-still-processing-dialog')
+BANG_XONG = "()=>[...document.querySelectorAll('" + ','.join(BANG) + "')].some(h=>[h,...h.querySelectorAll('*')].some(e=>e.offsetWidth>0&&getComputedStyle(e).visibility!='hidden'))"
+def da_hen(tr, ma):
+    """does the video's own page in Studio say it is scheduled?"""
+    if not ma: return False
+    try:
+        tr.goto(f'{GOC}/video/{ma}/edit', wait_until='domcontentloaded')
+        o = tr.locator('ytcp-video-metadata-visibility').first; o.wait_for(state='visible', timeout=25000); tr.wait_for_timeout(1500)
+        return bool(re.search(r'scheduled|예약|lên lịch', o.inner_text(), re.I))
+    except Exception: return False
+def xem_lai(tr, do):
+    """interrupted episodes: keep those YouTube has already scheduled, ask about the rest"""
+    gio = {str(x['ep']): x['publishAt'] for x in lich()}
+    for k in do:
+        v = nhat_ky()[k]; ok = da_hen(tr, v.get('youtube'))
+        if not ok and sys.stdout.isatty():
+            tl = input(f"Tap {k}: trong YouTube Studio da HEN LICH thanh cong chua? Go c (roi) hoac k (chua) roi Enter: ").strip().lower()
+            if tl == 'k': input(f'  Xoa ban nhap tap {k} trong YouTube Studio (neu co), roi bam Enter de bot dang lai.'); bo([k]); continue
+            ok = tl == 'c'
+        if ok: ghi(k, trang_thai='da hen', gio=v.get('gio') or gio[k]); print(f'Tap {k}: YouTube da hen lich roi, khong dang lai.')
+    con = [k for k in do if nhat_ky().get(k, {}).get('trang_thai') == 'dang do']
+    if con: print(f"CHU Y: tap {', '.join(con)} bi dung giua chung, bot bo qua. Chay BAM_FILE_NAY.bat de xu ly.")
+    if len(con) > 1: raise SystemExit('Hai tap bi loi lien tiep nen bot dung han. Gui anh trong thu muc anh_loi cho Claude.')
 def dang(tr, x):
     d = datetime.fromisoformat(x['publishAt']).astimezone(KST)
     tr.goto(f"{GOC}/channel/{C['kenh']}/videos/upload?d=ud", wait_until='domcontentloaded')
@@ -112,10 +135,17 @@ def dang(tr, x):
         tr.wait_for_timeout(2000)
     xong = tr.locator('#done-button').first
     tr.wait_for_function("()=>{const b=document.querySelector('#done-button');return b&&!b.hasAttribute('disabled')&&b.getAttribute('aria-disabled')!='true'}", timeout=120000)
+    ghi(x['ep'], gio=x['publishAt'])
     xong.click()
-    try: tr.locator('#datepicker-trigger').first.wait_for(state='hidden', timeout=60000)
-    except Het: raise Dung('Da bam hen lich nhung YouTube chua xac nhan.')
-    tr.wait_for_timeout(2500)
+    for _ in range(40):                           # Studio shows a "scheduled" box over the upload window
+        if tr.evaluate(BANG_XONG) or not nut.is_visible(): break
+        tr.wait_for_timeout(1000)
+    else:
+        if not da_hen(tr, ma): raise Dung('Da bam hen lich nhung YouTube chua xac nhan.')
+    tr.wait_for_timeout(1500)
+    try: tr.locator(', '.join(f'{b} {c}' for b in BANG for c in ('#close-button', '#close-icon-button'))).first.click(timeout=4000)
+    except Exception: tr.keyboard.press('Escape')
+    tr.wait_for_timeout(1500)
     ghi(x['ep'], trang_thai='da hen', gio=x['publishAt'], youtube=ma)
     print(f"  da hen {d:%d/%m %H:%M} gio Han  https://youtu.be/{ma}", flush=True)
 def trinh_duyet():
@@ -163,15 +193,7 @@ def main():
         print('Tap dang do:', ', '.join(do)); print('Mo YouTube Studio, XOA ban nhap cua tap do truoc.')
         if input('Da xoa ban nhap, go "roi" de cho bot dang lai: ').strip().lower() == 'roi': bo(do); print('Xong. Chay lai file so 3.')
         return
-    if do: print(f"CHU Y: tap {', '.join(do)} lan truoc bi dung giua chung, bot bo qua. Chay 5_lam_lai_tap_loi.bat de dang lai.")
-    if len(do) > 1: raise SystemExit('Hai tap bi loi lien tiep nen bot dung han. Gui anh trong thu muc anh_loi cho Claude.')
-    now = datetime.now(KST); ds = []
-    for x in con_lai():
-        if not tep(x).exists(): print(f"Bo qua tap {x['ep']}: chua co video tren may.")
-        else: ds.append(x)
-    ds = xep_lai(ds, now)
-    if '--thu' in sys.argv: ds = ds[:1]
-    if not ds: print('Khong co video nao can dang.'); return
+    if not do and not any(tep(x).exists() for x in con_lai()): print('Khong co video nao can dang.'); return
     if not DA_VAO.exists():
         if not sys.stdout.isatty() and not os.environ.get('AN'): raise SystemExit('Bot chua dang nhap YouTube: chay BAM_FILE_NAY.bat.')
         if not os.environ.get('AN'): dang_nhap()
@@ -183,6 +205,14 @@ def main():
             print('KHONG MO DUOC TRINH DUYET CUA BOT.\n' + str(e)[:200] + '\n...\n' + '\n'.join(l for l in str(e).splitlines() if '[err]' in l or '[out]' in l or 'exit' in l)[-600:]); sys.exit(1)
         tr = t.pages[0] if t.pages else t.new_page()
         tr.on('dialog', lambda h: h.accept())
+        if do: xem_lai(tr, do)
+        now = datetime.now(KST); ds = []
+        for x in con_lai():
+            if not tep(x).exists(): print(f"Bo qua tap {x['ep']}: chua co video tren may.")
+            else: ds.append(x)
+        ds = xep_lai(ds, now)
+        if '--thu' in sys.argv: ds = ds[:1]
+        if not ds: print('Khong co video nao can dang.'); t.close(); return
         for i, x in enumerate(ds):
             print(f"[{i+1}/{len(ds)}] tap {x['ep']}: {x['title']}", flush=True)
             try: dang(tr, x)

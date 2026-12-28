@@ -11,7 +11,7 @@ Từ đó, 20:00 mỗi ngày (giờ máy; máy tắt thì chạy khi bật lại
 Các file lẻ: `2` hẹn thử một tập, `3` hẹn hết, `4` cài lịch tự chạy.
 `6_cap_nhat_bot.bat`: lấy bản sửa mới nhất của bot, giữ nguyên đăng nhập và sổ đã đăng.
 
-Bot dừng ở lỗi đầu tiên và lưu ảnh màn hình vào `anh_loi`. Tập bị dừng giữa chừng: xóa bản nháp trong YouTube Studio rồi chạy `5_lam_lai_tap_loi.bat`. Không xóa `da_dang.json`: đó là sổ ghi các tập đã đăng, mất nó thì bot có thể đăng trùng.
+Bot dừng ở lỗi đầu tiên và lưu ảnh màn hình vào `anh_loi`. Tập bị dừng giữa chừng: lần chạy sau bot tự mở trang của tập đó xem đã hẹn lịch chưa; không rõ thì hỏi. Không xóa `da_dang.json`: đó là sổ ghi các tập đã đăng, mất nó thì bot có thể đăng trùng.
 
 ## Bot tải lấy video ở đâu (theo thứ tự)
 1. Kho git riêng tư ghi ở `kho_git` trong `config.json` (`vinh011112/camcha-video`).
