@@ -17,9 +17,9 @@ Các bài đều ẩn danh, chưa kiểm chứng. **Chỉ lấy tình huống**,
 | 27 ✔ | Đang ăn mì ly, sếp lẳng lặng ngồi cạnh ăn cùng | Sếp nhịn ăn trưa vì tiền học của con | [Threads](https://www.threads.com/@onpai98/post/DbaQBdhkTeS) |
 | 28 ✔ | Đau bụng trên xe khách đường dài | Bác tài cũng đang nhịn | [DogDrip](https://www.dogdrip.net/327421158) |
 | 31 ✔ | Lỡ bấm "đã đọc" tin nhắn của sếp tối thứ Sáu | Sếp chỉ muốn hỏi quán ăn cho sinh nhật vợ | [Threads](https://www.threads.com/@yuna_inaut/post/Da-lZP-DhUH) |
-| 32 | Người mới gửi nhầm mail rủ ăn trưa cho 186 người | Cả công ty kéo đến thật, vì ai cũng ăn một mình | [FMKorea](https://www.fmkorea.com/best/10637220021) |
-| 33 | Bốc hết đồ ăn vặt ở phòng trà về nhà | Mang về vì sống một mình, tủ lạnh trống | [Khan](https://www.khan.co.kr/article/202501110600001), [FN](https://www.fnnews.com/news/202401261041048883) |
-| 34 | Mẹ gọi tới công ty xin cho con nghỉ | Sếp nghe máy rồi bị mẹ dặn dò luôn | [Nate Pann](https://pann.nate.com/talk/375086616) |
+| 32 ✔ | Người mới gửi nhầm mail rủ ăn trưa cho 186 người | Cả công ty kéo đến thật, vì ai cũng ăn một mình | [FMKorea](https://www.fmkorea.com/best/10637220021) |
+| 33 ✔ | Bốc hết đồ ăn vặt ở phòng trà về nhà | Mang về vì sống một mình, tủ lạnh trống | [Khan](https://www.khan.co.kr/article/202501110600001), [FN](https://www.fnnews.com/news/202401261041048883) |
+| 34 ✔ | Mẹ gọi tới công ty xin cho con nghỉ | Sếp nghe máy rồi bị mẹ dặn dò luôn | [Nate Pann](https://pann.nate.com/talk/375086616) |
 | 35 | Xin nghỉ "đi khám bệnh" rồi gặp sếp ở chỗ chơi | Sếp cũng khai ốm | [E-Daily, khảo sát](https://edaily.co.kr/News/Read?mediaCodeNo=257&newsId=01968006609601472) |
 | 36 | Xong việc mà không ai dám về trước | Sếp cũng đợi mọi người về mới dám về | [E-Daily, khảo sát](https://edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02482966602774808) |
 | 37 | Bệnh "넵": trả lời 넵 cho mọi thứ | Mẹ nhắn "ăn cơm chưa", trả lời "넵 확인했습니다" | [Herald](https://news.heraldcorp.com/view.php?ud=20171128000446) |

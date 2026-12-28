@@ -33,9 +33,9 @@ Trạng thái: tập 1 dựng riêng trong `ep001/`; tập 2–25 trong `episode
 29. [x] Ghế kêu như xì hơi
 30. [x] Ợ to khi xem mắt
 31. [x] Lỡ bấm "đã đọc" tin nhắn của sếp tối thứ Sáu
-32. [ ] Người mới gửi nhầm mail rủ ăn trưa cho 186 người
-33. [ ] Bốc hết đồ ăn vặt ở phòng trà về nhà
-34. [ ] Mẹ gọi tới công ty xin cho con nghỉ
+32. [x] Người mới gửi nhầm mail rủ ăn trưa cho 186 người
+33. [x] Bốc hết đồ ăn vặt ở phòng trà về nhà
+34. [x] Mẹ gọi tới công ty xin cho con nghỉ
 35. [ ] Xin nghỉ "đi khám bệnh" rồi gặp sếp ở chỗ chơi
 36. [ ] Xong việc mà không ai dám về trước
 37. [ ] Bệnh "넵": trả lời 넵 cho mọi thứ

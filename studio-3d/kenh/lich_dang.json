@@ -375,5 +375,44 @@
   "revision": "fe23ec8e",
   "youtubeId": null,
   "state": "draft"
+ },
+ {
+  "ep": 32,
+  "file": "out/ep032.mp4",
+  "publishAt": "2027-01-06T11:00:00+09:00",
+  "title": "점심 먹자는 메일을 전 직원 186명에게 보냈다 | 감자 대리 32화",
+  "description": "동기 한 명한테만 보낸 줄 알았다. 그런데 열두 시, 복도가 꽉 찼다.\n#감자대리 #직장인공감 #점심",
+  "tags": [],
+  "uploadId": null,
+  "postId": null,
+  "revision": null,
+  "youtubeId": null,
+  "state": "ready"
+ },
+ {
+  "ep": 33,
+  "file": "out/ep033.mp4",
+  "publishAt": "2027-01-06T15:00:00+09:00",
+  "title": "회사 간식을 다 털어 갔다가 걸렸다 | 감자 대리 33화",
+  "description": "하나만 가져가려고 했다. 정신 차려 보니 가방이 바스락거린다.\n#감자대리 #직장인공감 #월급날",
+  "tags": [],
+  "uploadId": null,
+  "postId": null,
+  "revision": null,
+  "youtubeId": null,
+  "state": "ready"
+ },
+ {
+  "ep": 34,
+  "file": "out/ep034.mp4",
+  "publishAt": "2027-01-06T19:00:00+09:00",
+  "title": "엄마가 회사에 전화해서 부장님이 받았다 | 감자 대리 34화",
+  "description": "“우리 애기가 아파서요.” 통화는 40분 동안 이어졌다.\n#감자대리 #직장인공감 #엄마",
+  "tags": [],
+  "uploadId": null,
+  "postId": null,
+  "revision": null,
+  "youtubeId": null,
+  "state": "ready"
  }
 ]
