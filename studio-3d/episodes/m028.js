@@ -1,8 +1,8 @@
-const A={at:[-.55,0],sit:1},C={at:[.55,0],sit:1},S={at:[0,-.35]};
+const A={at:[-.55,0],sit:1},C={at:[.55,0],sit:1},S={at:[0,1.2]};
 export default{id:'m028',fast:1,title:'고속버스에서 배가 아프기 시작했다',shots:[
 {set:'bus',cam:'cu:A',shake:.04,zoom:[[0,1.15]],cast:{A:{...A,face:'scream',pose:'panic'},C},l:[['A','기사님!!\n세워 주세요!!','DRIVER! STOP THE BUS!!',{st:'shout+panic'}]]},
 {set:'bus',cam:'cu:A',zoom:[['L0+.9',1.25]],cast:{A:{...A,face:'dead',pose:'belly'},C},l:[['M','휴게소까지\n40분 남았습니다','Next rest stop: 40 minutes.',{w:.1}]],post:.2},
-{set:'bus',cam:'mid:C',cast:{A,C:{...C,face:'calm',pose:'give',look:'A'}},cap:[[0,1.5,'10분 전','10 minutes earlier',{y:300,size:130,v:0}]],l:[['C','삶은 계란 드세요','Have a boiled egg.',{w:.3}]]},
+{set:'bus',cam:'mid:C',props:['eggs'],cast:{A,C:{...C,face:'calm',pose:'give'}},cap:[[0,1.5,'10분 전','10 minutes earlier',{y:300,size:130,v:0}]],l:[['C','삶은 계란 드세요','Have a boiled egg.',{w:.3}]]},
 {set:'bus',cam:'cu:A',cast:{A:{...A,face:'grin',pose:'eat'},C},l:[['A','벌써 열두 개째예요!','This is my TWELFTH!',{st:'high'}]]},
 {d:1.4,set:'bus',cam:'cu:A',zoom:[[.55,1.3]],cast:{A:{...A,face:[[0,'grin'],[.5,'shock']],pose:[[0,'stand'],[.5,'belly']]},C}},
 {set:'bus',cam:'cu:C',cast:{A,C:{...C,face:'calm',look:-.5}},l:[['C','천둥 쳐요?','Is that thunder?',{st:'flat'}]]},
@@ -22,8 +22,8 @@ export default{id:'m028',fast:1,title:'고속버스에서 배가 아프기 시�
 {set:'restroom',cam:'cu:B',cast:{B:{...S,face:'strain',pose:'belly'}},l:[['B','난 열다섯 개…','I had fifteen…',{w:.15,st:'cry'}]]},
 {set:'restroom',cam:'cu:X',zoom:[[.1,1.15]],cast:{X:{...S,face:'strain',pose:'belly'}},l:[['X','스무 개…','Twenty…',{w:.2,st:'cry+drag'}]]},
 {set:'bus',cam:'cu:C',zoom:[['L0+.5',1.2]],cast:{C:{...C,face:'stare',look:.3}},l:[['C','계란… 작년 거네','These eggs… are from last year.',{w:.25,st:'flat'}]],post:.25},
-{d:1.7,set:'restroom',cam:'wide',shake:.05,cast:{A:{at:[-1.1,-.35],face:'strain',pose:'belly'},B:{at:[0,-.35],face:'scream',pose:'belly'},X:{at:[1.1,-.35],face:'hold',pose:'belly'}}},
+{d:1.7,set:'restroom',cam:'wide',shake:.05,cast:{A:{at:[-1.1,1.1],face:'strain',pose:'belly'},B:{at:[0,1.1],face:'scream',pose:'belly'},X:{at:[1.1,1.1],face:'hold',pose:'belly'}}},
 {set:'bus',cam:'cu:C',cast:{C:{...C,face:'calm'}},l:[['C','기사님, 출발하시죠','Driver, shall we go?',{st:'flat'}]]},
 {set:'bus',cam:'cu:C',zoom:[['L0+.6',1.3]],cast:{C:{...C,face:'shock'}},l:[['M','저도… 먹었습니다…','I… ate them too…',{w:.35,st:'cry'}]],post:.4},
-{set:'restroom',cam:'mid:A',cast:{A:{at:[0,-.3],pose:'give',face:'love'}},fx:[['sub',0,99,{t:.8}]],l:[['A','구독하면\n휴지 드릴게요!','Subscribe and I’ll share my tissue!',{st:'high'}]],post:.25},
+{set:'restroom',cam:'mid:A',cast:{A:{at:[0,1.2],pose:'give',face:'love'}},fx:[['sub',0,99,{t:.8}]],l:[['A','구독하면\n휴지 드릴게요!','Subscribe and I’ll share my tissue!',{st:'high'}]],post:.25},
 ]};

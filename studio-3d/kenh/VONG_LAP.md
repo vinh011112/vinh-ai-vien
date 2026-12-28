@@ -25,8 +25,8 @@ Tập 1–24 (bản trước khi có hook) gắn thêm bằng `bash hook.sh 001 
 ## 2b. Làm lại các tập kiểu cũ (người dùng yêu cầu 28/12/2026)
 - Danh sách: `kenh/cho_lam_lai.json` (30 tập). Tập 5, 6, 7 đã được gỡ lịch trên YouTube, đang để riêng tư. **Làm lại hết danh sách này trước, rồi mới làm tập 39 trở đi.** 10 video đầu quyết định kênh có được đề xuất hay không, nên chọn chuyện mạnh nhất trước.
 - Viết lại hoàn toàn theo chuẩn mới, chỉ giữ tình huống. File nguồn: `episodes/m001.js` (`id:'m001'`), âm: `episodes/m001.am.json`, video: `out/m001.mp4`.
-- Trong `lich_dang.json` ghi `"ep":"1m"`, `"file":"out/m001.mp4"`: sổ của bot trên máy người dùng đã đánh dấu tập 6, 7 là đăng rồi và máy đã có file cũ, nên không được dùng lại số và tên file cũ. Tiêu đề vẫn ghi `감자 대리 1화`. Xong thì `python3 kenh/cong_cu/giao.py m001 1 "tiêu đề" "câu mô tả" thẻ`: tự lấy giờ trống tiếp theo, ghi lịch, xóa khỏi `cho_lam_lai.json`, chép video sang `camcha-video` (rồi commit và push cả hai kho). Đã có kịch bản: m001, m009, m010, m016, m020, m024.
-- Thứ tự âm: giữ bản render gốc → `ghep_am.py` → `can_tieng.sh` → `kiem_tra.sh`. Chạy lại `ghep_am.py` thì phải cân tiếng lại.
+- Trong `lich_dang.json` ghi `"ep":"1m"`, `"file":"out/m001.mp4"`: sổ của bot trên máy người dùng đã đánh dấu tập 6, 7 là đăng rồi và máy đã có file cũ, nên không được dùng lại số và tên file cũ. Tiêu đề vẫn ghi `감자 대리 1화`. Xong thì `python3 kenh/cong_cu/giao.py m001 1 "tiêu đề" "câu mô tả" thẻ`: tự lấy giờ trống tiếp theo, ghi lịch, xóa khỏi `cho_lam_lai.json`, chép video sang `camcha-video` (rồi commit và push cả hai kho). Đã có kịch bản: m001, m009, m010, m014, m016, m020, m024, m026, m028.
+- Sau `render.sh m001`: `bash kenh/cong_cu/hoan_thien.sh m001` làm hết phần âm và kiểm tra, ảnh tổng quan ở `build/m001/tong_quan.jpg`. Chạy lại `ghep_am.py` thì phải cân tiếng lại.
 
 ## 3. Khi máy (container) mới
 - `git fetch origin claude/brave-dijkstra-x91cac && git checkout claude/brave-dijkstra-x91cac && cd studio-3d && npm i`.
