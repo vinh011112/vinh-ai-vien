@@ -2,15 +2,17 @@
 #   python dang_youtube.py --dang-nhap   open the bot's browser so the user can sign in by hand (once)
 #   python dang_youtube.py --thu         one video only
 #   python dang_youtube.py --lam-lai     forget an interrupted episode after its draft was deleted
-#   python dang_youtube.py               up to "moi_lan" videos
+#   python dang_youtube.py --tu-chay     install the daily Windows task
+#   python dang_youtube.py               every downloaded video that is not on YouTube yet
 import os, re, subprocess, sys, time
 from datetime import datetime, timedelta
 from playwright.sync_api import sync_playwright, TimeoutError as Het
-from chung import C, G, KST, bo, con_lai, ghi, nhat_ky, tep
+from chung import C, G, KST, bo, con_lai, ghi, lich, nhat_ky, tep
 HOSO = G/'ho_so_trinh_duyet'; ANH = G/'anh_loi'
 GOC = os.environ.get('STUDIO_GOC', 'https://studio.youtube.com')
 THANG = {m: i+1 for i, m in enumerate('jan feb mar apr may jun jul aug sep oct nov dec'.split())}
 class Dung(Exception): pass
+class HetLuot(Exception): pass
 def doc_ngay(s):
     s = s.strip().lower(); n = [int(v) for v in re.findall(r'\d+', s)]
     m = re.search(r'[a-z]{3,}', s)
@@ -35,6 +37,26 @@ def viet_gio(d, mau):
     if re.search(r'[ap]m', mau, re.I): return f"{h}:{d.minute:02} {'AM' if d.hour < 12 else 'PM'}"
     return f'{d.hour:02}:{d.minute:02}'
 def gia_tri(o): return o.evaluate('e=>e.value!==undefined?e.value:e.innerText')
+def het_luot(tr):
+    """YouTube's daily upload limit message, if one is on screen"""
+    t = tr.evaluate("()=>[...document.querySelectorAll('[class*=error]')].filter(e=>e.offsetParent).map(e=>e.innerText).join(' ')")
+    return bool(re.search(r'daily upload limit|upload limit|업로드 한도|일일.{0,10}한도|giới hạn tải', t, re.I))
+def xep_lai(ds, now):
+    """episodes whose time passed, or whose time is taken, move to the next free 11:00/15:00/19:00 KST slot"""
+    T = lambda s: datetime.fromisoformat(s).astimezone(KST)
+    som = now + timedelta(minutes=45); n = nhat_ky()
+    ban = {T(v['gio']) for v in n.values() if v.get('gio')} | {T(x['publishAt']) for x in lich() if x['state'] == 'scheduled'}
+    giu = []; doi = []
+    for x in ds:
+        t = T(x['publishAt'])
+        if t < som or t in ban: doi.append(x)
+        else: ban.add(t); giu.append(x)
+    d = now.replace(hour=0, minute=0, second=0, microsecond=0)
+    o = (d + timedelta(days=i, hours=h) for i in range(400) for h in (11, 15, 19))
+    for x in doi:
+        t = next(v for v in o if v >= som and v not in ban); ban.add(t)
+        print(f"Tap {x['ep']}: gio cu khong dung duoc, doi sang {t:%d/%m %H:%M}."); x['publishAt'] = t.isoformat(); giu.append(x)
+    return sorted(giu, key=lambda x: x['publishAt'])
 def dang(tr, x):
     d = datetime.fromisoformat(x['publishAt']).astimezone(KST)
     tr.goto(f"{GOC}/channel/{C['kenh']}/videos/upload?d=ud", wait_until='domcontentloaded')
@@ -44,10 +66,14 @@ def dang(tr, x):
     if C['kenh'] not in tr.url: raise Dung('Dang mo sai kenh YouTube. Chay 1_dang_nhap.bat va chon dung kenh Camcha Daily.')
     o.set_input_files(str(tep(x)))
     td = tr.locator('#title-textarea #textbox').first
-    try: td.wait_for(state='visible', timeout=120000)
-    except Het: raise Dung('YouTube khong nhan video. Co the da het luot tai trong ngay.')
+    for _ in range(120):
+        if het_luot(tr): raise HetLuot
+        if td.is_visible(): break
+        tr.wait_for_timeout(1000)
+    else: raise Dung('YouTube khong nhan video.')
     ghi(x['ep'], trang_thai='dang do', tieu_de=x['title'])
     tr.wait_for_timeout(2500)                     # Studio fills in the file name late
+    if het_luot(tr): bo([str(x['ep'])]); raise HetLuot
     mt = tr.locator('#description-textarea #textbox').first
     td.fill(x['title']); mt.fill(x['description']); tr.wait_for_timeout(800)
     if td.inner_text().strip() != x['title']: raise Dung('Tieu de bi sai.')
@@ -105,21 +131,32 @@ def dang_nhap():
     print('Dang nhap YouTube trong cua so vua mo, chon kenh Camcha Daily, roi DONG cua so do lai.')
     dong_edge_cu()
     subprocess.run([e, f'--user-data-dir={HOSO}', '--no-first-run', '--disable-background-mode', f"{GOC}/channel/{C['kenh']}"])
+def tu_chay():
+    """Windows task: every day at 20:00, or as soon as the PC is on again after a missed run"""
+    lenh = '''$ErrorActionPreference='Stop'
+$a=New-ScheduledTaskAction -Execute 'cmd.exe' -Argument ('/c ""'+$env:BOT+'""')
+$t=New-ScheduledTaskTrigger -Daily -At 20:00
+$s=New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Hours 6)
+Register-ScheduledTask -TaskName CamchaDaily -Action $a -Trigger $t -Settings $s -Force | Out-Null'''
+    k = subprocess.run(['powershell', '-NoProfile', '-Command', lenh], env={**os.environ, 'BOT': str(G/'chay_ngam.bat')}).returncode
+    print('KHONG cai duoc lich tu chay.' if k else 'Da cai: bot tu chay 20:00 moi ngay. Neu luc do may tat, bot chay khi may bat lai.'); sys.exit(k)
 def main():
     if '--dang-nhap' in sys.argv: return dang_nhap()
+    if '--tu-chay' in sys.argv: return tu_chay()
     n = nhat_ky(); do = [k for k, v in n.items() if v.get('trang_thai') == 'dang do']
     if '--lam-lai' in sys.argv:
         if not do: print('Khong co tap nao dang do.'); return
         print('Tap dang do:', ', '.join(do)); print('Mo YouTube Studio, XOA ban nhap cua tap do truoc.')
         if input('Da xoa ban nhap, go "roi" de cho bot dang lai: ').strip().lower() == 'roi': bo(do); print('Xong. Chay lai file so 3.')
         return
-    if do: raise SystemExit(f"Tap {', '.join(do)} lan truoc bi dung giua chung. Chay 5_lam_lai_tap_loi.bat.")
+    if do: print(f"CHU Y: tap {', '.join(do)} lan truoc bi dung giua chung, bot bo qua. Chay 5_lam_lai_tap_loi.bat de dang lai.")
+    if len(do) > 1: raise SystemExit('Hai tap bi loi lien tiep nen bot dung han. Gui anh trong thu muc anh_loi cho Claude.')
     now = datetime.now(KST); ds = []
     for x in con_lai():
-        if datetime.fromisoformat(x['publishAt']) < now + timedelta(minutes=45): print(f"Bo qua tap {x['ep']}: da qua gio dang.")
-        elif not tep(x).exists(): print(f"Bo qua tap {x['ep']}: chua co video tren may.")
+        if not tep(x).exists(): print(f"Bo qua tap {x['ep']}: chua co video tren may.")
         else: ds.append(x)
-    ds = ds[:1 if '--thu' in sys.argv else C['moi_lan']]
+    ds = xep_lai(ds, now)
+    if '--thu' in sys.argv: ds = ds[:1]
     if not ds: print('Khong co video nao can dang.'); return
     with sync_playwright() as p:
         k = dict(headless=bool(os.environ.get('AN')), timezone_id='Asia/Seoul', viewport={'width': 1360, 'height': 900})
@@ -134,6 +171,8 @@ def main():
         for i, x in enumerate(ds):
             print(f"[{i+1}/{len(ds)}] tap {x['ep']}: {x['title']}", flush=True)
             try: dang(tr, x)
+            except HetLuot:
+                print(f'YouTube het luot tai hom nay. Con {len(ds)-i} video, lan chay sau se hen tiep.'); t.close(); return
             except Exception as e:
                 ANH.mkdir(exist_ok=True); a = ANH/f"tap{x['ep']}_{datetime.now():%m%d_%H%M%S}.png"
                 try: tr.screenshot(path=str(a))

@@ -4,10 +4,12 @@
 1. Giải nén vào một thư mục riêng, ví dụ `C:\CamchaBot`. Cần có Python (python.org) và Git (git-scm.com). Lần tải đầu, Git mở trình duyệt để đăng nhập GitHub một lần.
 2. `0_cai_dat.bat`: cài một lần.
 3. `1_dang_nhap.bat`: Edge mở ra, tự đăng nhập YouTube, chọn kênh Camcha Daily, rồi đóng cửa sổ. Bot không hỏi và không lưu mật khẩu; phiên đăng nhập nằm trong `ho_so_trinh_duyet` trên máy này. Không gửi thư mục đó cho ai.
-4. `2_dang_thu_1_video.bat`: đăng thử một tập, mở YouTube Studio xem đúng ngày giờ chưa.
-5. `3_chay_het.bat`: tải video về rồi hẹn lịch tối đa 10 tập (`moi_lan` trong `config.json`).
-6. `4_tu_chay_moi_ngay.bat`: tự chạy lúc 20:00 giờ máy khi máy bật và đã đăng nhập Windows.
-7. `6_cap_nhat_bot.bat`: lấy bản sửa mới nhất của bot, giữ nguyên đăng nhập và sổ đã đăng.
+4. `BAM_FILE_NAY.bat`: cập nhật bot, tải mọi video chưa đăng, hẹn thử một tập, chờ người dùng xem lại, rồi cài lịch tự chạy và hẹn hết phần còn lại.
+
+Từ đó, 20:00 mỗi ngày (giờ máy; máy tắt thì chạy khi bật lại) `chay_ngam.bat` tự quét video mới, tải và hẹn lịch, ghi vào `nhat_ky.txt`. Hết lượt tải của YouTube thì lần sau làm tiếp. Tập lỡ giờ hoặc trùng giờ được dời sang khung trống kế tiếp.
+
+Các file lẻ: `2` hẹn thử một tập, `3` hẹn hết, `4` cài lịch tự chạy.
+`6_cap_nhat_bot.bat`: lấy bản sửa mới nhất của bot, giữ nguyên đăng nhập và sổ đã đăng.
 
 Bot dừng ở lỗi đầu tiên và lưu ảnh màn hình vào `anh_loi`. Tập bị dừng giữa chừng: xóa bản nháp trong YouTube Studio rồi chạy `5_lam_lai_tap_loi.bat`. Không xóa `da_dang.json`: đó là sổ ghi các tập đã đăng, mất nó thì bot có thể đăng trùng.
 
