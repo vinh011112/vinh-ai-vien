@@ -80,15 +80,36 @@ def xem_lai(tr, do):
     con = [k for k in do if nhat_ky().get(k, {}).get('trang_thai') == 'dang do']
     if con: print(f"CHU Y: tap {', '.join(con)} bi dung giua chung, bot bo qua. Chay BAM_FILE_NAY.bat de xu ly.")
     if len(con) > 1: raise SystemExit('Hai tap bi loi lien tiep nen bot dung han. Gui anh trong thu muc anh_loi cho Claude.')
-def dang(tr, x):
-    d = datetime.fromisoformat(x['publishAt']).astimezone(KST)
-    tr.goto(f"{GOC}/channel/{C['kenh']}/videos/upload?d=ud", wait_until='domcontentloaded')
+NUT_TAI = re.compile(r'^\s*(Tải video lên|Upload videos?|동영상 업로드)\s*$', re.I)
+NUT_TAO = re.compile(r'^\s*(Tạo|Create|만들기)\s*$', re.I)
+def mo_khung_tai(tr):
+    """open the upload window. Studio sometimes shows only the video list: then press its upload button, or load the page again"""
     o = tr.locator('input[type=file]').first
-    try: o.wait_for(state='attached', timeout=60000)
-    except Het:
+    def co(ms):
+        try: o.wait_for(state='attached', timeout=ms); return True
+        except Het: return False
+    def bam(ten):
+        for n in (tr.get_by_role('button', name=ten), tr.get_by_role('menuitem', name=ten), tr.get_by_text(ten)):
+            for i in range(min(n.count(), 4)):
+                if n.nth(i).is_visible():
+                    try: n.nth(i).click(timeout=5000); return True
+                    except Exception: pass
+        return False
+    for lan in range(4):
+        if lan: print(f'  khung tai chua mo, thu lai lan {lan}...', flush=True); tr.goto('about:blank'); tr.wait_for_timeout(5000*lan)
+        try: tr.goto(f"{GOC}/channel/{C['kenh']}/videos/upload?d=ud", wait_until='domcontentloaded', timeout=60000)
+        except Exception: continue
+        if co(25000): return o
         if 'accounts.google' in tr.url or 'ServiceLogin' in tr.url:
             DA_VAO.unlink(missing_ok=True); raise Dung('Bot chua dang nhap YouTube. Chay lai, dang nhap trong cua so bot mo ra roi dong no.')
-        raise Dung(f'Khong thay khung tai video o {tr.url[:80]}')
+        if bam(NUT_TAI) and co(12000): return o
+        if bam(NUT_TAO):
+            tr.wait_for_timeout(1000)
+            if bam(NUT_TAI) and co(12000): return o
+    raise Dung(f'Khong thay khung tai video o {tr.url[:80]}')
+def dang(tr, x):
+    d = datetime.fromisoformat(x['publishAt']).astimezone(KST)
+    o = mo_khung_tai(tr)
     if C['kenh'] not in tr.url: raise Dung('Dang mo sai kenh YouTube. Chay 1_dang_nhap.bat va chon dung kenh Camcha Daily.')
     o.set_input_files(str(tep(x)))
     td = tr.locator('#title-textarea #textbox').first
