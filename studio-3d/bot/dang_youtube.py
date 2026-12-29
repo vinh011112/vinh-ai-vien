@@ -44,8 +44,8 @@ def het_luot(tr):
 def xep_lai(ds, now):
     """episodes whose time passed, or whose time is taken, move to the next free 11:00/15:00/19:00 KST slot"""
     T = lambda s: datetime.fromisoformat(s).astimezone(KST)
-    som = now + timedelta(minutes=45); n = nhat_ky()
-    ban = {T(v['gio']) for v in n.values() if v.get('gio')} | {T(x['publishAt']) for x in lich() if x['state'] == 'scheduled'}
+    som = now + timedelta(minutes=45); n = nhat_ky(); co = {str(x['ep']) for x in lich()}
+    ban = {T(v['gio']) for k, v in n.items() if v.get('gio') and k in co} | {T(x['publishAt']) for x in lich() if x['state'] == 'scheduled'}
     giu = []; doi = []
     for x in ds:
         t = T(x['publishAt'])
@@ -187,7 +187,8 @@ Register-ScheduledTask -TaskName CamchaDaily -Action $a -Trigger $t -Settings $s
 def main():
     if '--dang-nhap' in sys.argv: return dang_nhap()
     if '--tu-chay' in sys.argv: return tu_chay()
-    n = nhat_ky(); do = [k for k, v in n.items() if v.get('trang_thai') == 'dang do']
+    n = nhat_ky(); co = {str(x['ep']) for x in lich()}   # episodes taken out of the schedule are ignored
+    do = [k for k, v in n.items() if v.get('trang_thai') == 'dang do' and k in co]
     if '--lam-lai' in sys.argv:
         if not do: print('Khong co tap nao dang do.'); return
         print('Tap dang do:', ', '.join(do)); print('Mo YouTube Studio, XOA ban nhap cua tap do truoc.')
