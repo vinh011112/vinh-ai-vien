@@ -136,5 +136,25 @@
   "youtubeId": null,
   "state": "ready",
   "publishAt": "2026-12-31T11:00:00+09:00"
+ },
+ {
+  "ep": "28m",
+  "title": "고속버스에서 삶은 계란 12개를 먹었다 | 감자 대리 28화",
+  "description": "휴게소까지 40분. 그런데 과속 방지 턱이 나왔다.\n#감자대리 #직장인공감 #고속버스",
+  "file": "out/m028.mp4",
+  "tags": [],
+  "youtubeId": null,
+  "state": "ready",
+  "publishAt": "2026-12-31T15:00:00+09:00"
+ },
+ {
+  "ep": "26m",
+  "title": "부장님을 부장놈이라고 보냈다 | 감자 대리 26화",
+  "description": "오타였다고 또 보냈다. 또 부장놈이라고.\n#감자대리 #직장인공감 #오타",
+  "file": "out/m026.mp4",
+  "tags": [],
+  "youtubeId": null,
+  "state": "ready",
+  "publishAt": "2026-12-31T19:00:00+09:00"
  }
 ]
